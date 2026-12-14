@@ -1,34 +1,19 @@
-import React, { useState, useCallback } from 'react';
+import React from 'react';
 import { useLenis } from './hooks/useLenis';
 import { FloatingNav } from './components/Navigation/FloatingNav';
 import { Hero } from './components/Hero/Hero';
 import { InteractiveEmails } from './components/InteractiveEmails/InteractiveEmails';
-import { SelectedWork } from './components/SelectedWork/SelectedWork';
+import { SelectedWorkHorizontal } from './components/SelectedWork/SelectedWorkHorizontal';
 import { About } from './components/About/About';
 import { ProcessTimeline } from './components/Process/ProcessTimeline';
 import { Experience } from './components/Experience/Experience';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
-import { PasswordGate } from './components/PasswordGate/PasswordGate';
-
-const STORAGE_KEY = 'portfolio_preview_auth';
-
-const checkInitialAuth = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  try {
-    return (
-      localStorage.getItem(STORAGE_KEY) === 'granted' ||
-      sessionStorage.getItem(STORAGE_KEY) === 'granted'
-    );
-  } catch {
-    return false;
-  }
-};
 
 /**
  * Main portfolio layout with Lenis smooth scrolling active
  */
-const MainPortfolio: React.FC = () => {
+export const App: React.FC = () => {
   // Initialize smooth Lenis scrolling synced with GSAP ScrollTrigger
   useLenis();
 
@@ -45,8 +30,8 @@ const MainPortfolio: React.FC = () => {
         {/* 02 — Interactive Email Experiences */}
         <InteractiveEmails />
 
-        {/* 03 — Selected Work (Large Editorial Visuals & Lightbox) */}
-        <SelectedWork />
+        {/* 03 — Selected Work (Button-Driven Horizontal Showcase & Lightbox) */}
+        <SelectedWorkHorizontal />
 
         {/* 04 — About & Philosophy */}
         <About />
@@ -65,20 +50,6 @@ const MainPortfolio: React.FC = () => {
       <Footer />
     </div>
   );
-};
-
-export const App: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(checkInitialAuth);
-
-  const handleUnlock = useCallback(() => {
-    setIsAuthenticated(true);
-  }, []);
-
-  if (!isAuthenticated) {
-    return <PasswordGate onUnlock={handleUnlock} />;
-  }
-
-  return <MainPortfolio />;
 };
 
 export default App;

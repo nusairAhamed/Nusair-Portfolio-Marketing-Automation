@@ -134,7 +134,7 @@ export const InteractiveEmails: React.FC = () => {
     <section
       ref={sectionRef}
       id="interactive-emails"
-      className="pt-8 sm:pt-10 lg:pt-12 pb-12 sm:pb-16 bg-[#FBFBFB] relative overflow-hidden"
+      className="py-[100px] bg-[#FBFBFB] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Section Header */}

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import { TactileButton } from '../UI/TactileButton';
-import { ChevronDown } from 'lucide-react';
 import { gsap } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
@@ -14,7 +13,6 @@ export const Hero: React.FC = () => {
   const ctaRef = useRef<HTMLDivElement>(null);
   const portraitFrameRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
-  const scrollIndicatorRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
 
@@ -71,35 +69,17 @@ export const Hero: React.FC = () => {
           { opacity: 0, y: 15 },
           { opacity: 1, y: 0, duration: 0.7 },
           '-=0.4'
-        )
-        .fromTo(
-          scrollIndicatorRef.current,
-          { opacity: 0, y: 10 },
-          { opacity: 1, y: 0, duration: 0.6 },
-          '-=0.3'
         );
     }, containerRef);
 
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  const handleScrollDown = () => {
-    const target = document.querySelector('#interactive-emails');
-    if (target) {
-      if (window.__lenis) {
-        window.__lenis.scrollTo(target as HTMLElement, { offset: -70, duration: 1.1 });
-      } else {
-        const top = target.getBoundingClientRect().top + window.scrollY - 70;
-        window.scrollTo({ top, behavior: 'smooth' });
-      }
-    }
-  };
-
   return (
     <section
       ref={containerRef}
       id="hero"
-      className="relative min-h-[100dvh] flex flex-col justify-between pt-20 sm:pt-24 pb-2 sm:pb-3 hero-gradient-bg overflow-hidden"
+      className="relative min-h-[100dvh] flex flex-col justify-center py-[100px] hero-gradient-bg overflow-hidden"
     >
       {/* Subtle atmospheric ambient glow */}
       <div className="absolute top-12 left-1/4 w-96 h-96 bg-blue-200/25 rounded-full blur-3xl pointer-events-none -z-10" />
@@ -176,10 +156,10 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        {/* Moving Platform Logos Slider (Placed right below the image/content, close to the image) */}
+        {/* Moving Platform Logos Slider */}
         <div
           ref={sliderRef}
-          className="w-full mt-3 sm:mt-5 lg:mt-6 py-2.5 sm:py-3.5 border-y border-slate-200/60 relative overflow-hidden group bg-[#FBFBFB]/60 backdrop-blur-xs"
+          className="w-full mt-8 sm:mt-10 lg:mt-12 xl:mt-14 py-2.5 sm:py-3.5 border-y border-slate-200/60 relative overflow-hidden group bg-[#FBFBFB]/60 backdrop-blur-xs"
         >
           {/* Left & Right Gradient Fade Masks */}
           <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-20 sm:w-36 bg-gradient-to-r from-[#FBFBFB] via-[#FBFBFB]/90 to-transparent z-10" />
@@ -193,42 +173,19 @@ export const Hero: React.FC = () => {
             {marqueeItems.map((platform, index) => (
               <div
                 key={`${platform.id}-${index}`}
-                className="flex items-center justify-center shrink-0 cursor-pointer transition-transform duration-300 hover:scale-105 h-[28px] sm:h-[32px] md:h-[38px]"
+                className="flex items-center justify-center shrink-0 cursor-pointer transition-transform duration-300 hover:scale-105 h-[39px] sm:h-[45px] md:h-[53px]"
                 title={`${platform.name} — ${platform.category}`}
               >
                 <img
                   src={platform.logo}
                   alt={`${platform.name} logo`}
-                  className="h-[28px] sm:h-[32px] md:h-[38px] max-w-[110px] sm:max-w-[140px] md:max-w-[160px] w-auto object-contain filter grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
+                  className="h-[39px] sm:h-[45px] md:h-[53px] max-w-[154px] sm:max-w-[196px] md:max-w-[224px] w-auto object-contain filter grayscale opacity-75 hover:grayscale-0 hover:opacity-100 transition-all duration-300"
                   loading="lazy"
                 />
               </div>
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Scroll Down Indicator at the bottom */}
-      <div
-        ref={scrollIndicatorRef}
-        className="w-full flex justify-center pb-2 sm:pb-3 pt-1 shrink-0"
-      >
-        <button
-          type="button"
-          onClick={handleScrollDown}
-          aria-label="Scroll down to interactive emails"
-          className="inline-flex flex-col items-center gap-1 text-slate-400 hover:text-slate-900 transition-colors cursor-pointer group focus:outline-none"
-        >
-          <div className="flex items-center gap-1.5">
-            <span className="text-[10px] sm:text-[11px] font-mono tracking-widest uppercase font-semibold text-slate-400 group-hover:text-slate-800 transition-colors">
-              Scroll Down
-            </span>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-800 group-hover:translate-y-0.5 transition-all" />
-          </div>
-          <div className="w-4 h-6 rounded-full border border-slate-300/90 group-hover:border-slate-500 flex items-start justify-center p-0.5 transition-colors">
-            <div className="w-1 h-1.5 rounded-full bg-[#C6F135] shadow-[0_0_6px_rgba(198,241,53,0.8)] animate-bounce" />
-          </div>
-        </button>
       </div>
     </section>
   );

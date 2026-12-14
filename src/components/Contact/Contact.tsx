@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { TactileButton } from '../UI/TactileButton';
 import { SectionBadge } from '../UI/SectionBadge';
+import { FaWhatsapp } from 'react-icons/fa';
 import { gsap } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
@@ -63,7 +64,7 @@ export const Contact: React.FC = () => {
     <section
       ref={containerRef}
       id="contact"
-      className="pt-14 sm:pt-16 pb-20 sm:pb-28 bg-[#FBFBFB] relative overflow-hidden"
+      className="py-[100px] bg-[#FBFBFB] relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12">
         <div
@@ -95,6 +96,22 @@ export const Contact: React.FC = () => {
                 className="text-base font-semibold"
               >
                 Let's Talk
+              </TactileButton>
+
+              <TactileButton
+                variant="secondary"
+                size="lg"
+                href="https://wa.me/94752659623"
+                target="_blank"
+                rel="noopener noreferrer"
+                icon="arrow-up-right"
+                ariaLabel="Chat on WhatsApp (+94 75 2659 623)"
+                className="text-base bg-white/95"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FaWhatsapp className="w-4 h-4 text-[#25D366] shrink-0" />
+                  <span>WhatsApp</span>
+                </span>
               </TactileButton>
 
               <TactileButton

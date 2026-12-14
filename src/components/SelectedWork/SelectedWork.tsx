@@ -2,8 +2,8 @@ import React, { useRef, useState, useEffect } from 'react';
 import { useTransform, motion, useScroll, useMotionValue, MotionValue } from 'motion/react';
 import { clientProjects, allEmailBuilds, ClientProject, EmailBuild } from '../../data/projects';
 import { ProjectLightbox } from './ProjectLightbox';
+import { BuildsGallery } from './BuildsGallery';
 import { SectionBadge } from '../UI/SectionBadge';
-import { Eye } from 'lucide-react';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 interface CardProps {
@@ -38,9 +38,6 @@ export const Card: React.FC<CardProps> = ({
   const imageScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
   const transformedScale = useTransform(progress, range, [1, targetScale]);
   const scale = prefersReducedMotion ? 1 : transformedScale;
-
-  const hasFourBuilds = clientProject.builds.length === 4;
-  const hasTwoBuilds = clientProject.builds.length === 2;
 
   return (
     <div
@@ -87,68 +84,13 @@ export const Card: React.FC<CardProps> = ({
           {clientProject.description}
         </p>
 
-        {/* Visual Cards Grid */}
-        <div
-          className={`grid gap-3 sm:gap-4 ${hasFourBuilds
-              ? 'grid-cols-2 lg:grid-cols-4'
-              : hasTwoBuilds
-                ? 'grid-cols-1 sm:grid-cols-2 max-w-[1240px]'
-                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-            }`}
-        >
-          {clientProject.builds.map((build: EmailBuild) => {
-            // Placeholder card
-            if (build.isPlaceholder || !build.image) {
-              return (
-                <div
-                  key={build.id}
-                  className="rounded-2xl sm:rounded-3xl bg-white/40 border border-slate-300/30 h-[260px] sm:h-[300px] lg:h-[360px] w-full transition-all duration-300 hover:bg-white/60"
-                />
-              );
-            }
-
-            // Interactive preview card
-            return (
-              <div
-                key={build.id}
-                onClick={() => onSelectBuild(build)}
-                className={`build-preview-card group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/60 shadow-xs cursor-pointer ${hasTwoBuilds
-                    ? 'h-[280px] sm:h-[330px] lg:h-[400px]'
-                    : 'h-[260px] sm:h-[300px] lg:h-[360px]'
-                  } w-full transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_15px_35px_rgba(15,23,42,0.18)]`}
-              >
-                {/* Preview Image with Parallax & Hover Zoom */}
-                <div className="w-full h-full overflow-hidden">
-                  <motion.img
-                    src={build.image}
-                    alt={build.title}
-                    style={{ scale: imageScale }}
-                    className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
-                    loading="lazy"
-                  />
-                </div>
-
-                {/* Subtle Gradient Scrim on Hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-
-                {/* Floating Inspect Pill */}
-                <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform -translate-y-1 group-hover:translate-y-0 pointer-events-none">
-                  <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 text-white backdrop-blur-md shadow-lg border border-white/20 text-[10px] font-mono font-medium">
-                    <Eye className="w-3 h-3 text-[#C6F135]" />
-                    <span>View Build</span>
-                  </div>
-                </div>
-
-                {/* Bottom Title Label on Hover */}
-                <div className="absolute inset-x-0 bottom-0 p-2 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-y-1 group-hover:translate-y-0 pointer-events-none flex items-end">
-                  <span className="text-[10px] font-mono text-white/95 font-medium truncate drop-shadow-sm bg-slate-900/80 backdrop-blur-md px-2 py-0.5 rounded-lg border border-white/10 max-w-full">
-                    {build.title}
-                  </span>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+        {/* Visual Cards Grid / Slider (> 4 builds) */}
+        <BuildsGallery
+          builds={clientProject.builds}
+          brandColor={clientProject.cardTheme.brandColor}
+          onSelectBuild={onSelectBuild}
+          imageScale={imageScale}
+        />
       </motion.div>
     </div>
   );

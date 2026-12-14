@@ -30,6 +30,14 @@ export const Footer: React.FC = () => {
             LinkedIn ↗
           </a>
           <a
+            href="https://wa.me/94752659623"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-slate-600 hover:text-slate-900 transition-colors"
+          >
+            WhatsApp ↗
+          </a>
+          <a
             href="mailto:nus.ahamed@gmail.com"
             className="text-slate-600 hover:text-slate-900 transition-colors"
           >
