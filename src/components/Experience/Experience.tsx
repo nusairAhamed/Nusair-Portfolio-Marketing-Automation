@@ -63,13 +63,17 @@ export const Experience: React.FC = () => {
     <section
       ref={containerRef}
       id="experience"
+      aria-labelledby="experience-heading"
       className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/70 relative overflow-hidden"
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-3xl mb-16 md:mb-20">
           <SectionBadge label="/ 06 — EXPERIENCE" className="mb-4" />
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4">
+          <h2
+            id="experience-heading"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
+          >
             Experience
           </h2>
           <p className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed">

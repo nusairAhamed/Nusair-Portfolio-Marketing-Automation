@@ -64,6 +64,7 @@ export const Contact: React.FC = () => {
     <section
       ref={containerRef}
       id="contact"
+      aria-labelledby="contact-heading"
       className="py-[100px] bg-[#FBFBFB] relative overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -78,7 +79,10 @@ export const Contact: React.FC = () => {
           <div ref={contentRef} className="max-w-3xl relative z-10">
             <SectionBadge label="/ 07 — GET IN TOUCH" className="mb-6 text-slate-800" />
 
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6">
+            <h2
+              id="contact-heading"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6"
+            >
               Have something to build?
             </h2>
 

@@ -89,6 +89,7 @@ export const About: React.FC = () => {
     <section
       ref={containerRef}
       id="about"
+      aria-labelledby="about-heading"
       className="py-[100px] bg-transparent relative overflow-hidden z-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -108,7 +109,10 @@ export const About: React.FC = () => {
             </div>
 
             {/* Dominant Headline */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-7 max-w-4xl">
+            <h2
+              id="about-heading"
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-7 max-w-4xl"
+            >
               I work where design, code and marketing meet.
             </h2>
 
@@ -141,9 +145,9 @@ export const About: React.FC = () => {
                       <div className="w-8 h-8 rounded-lg bg-[#C6F135]/15 text-[#C6F135] flex items-center justify-center">
                         <IconComponent className="w-4 h-4 stroke-[2.2]" />
                       </div>
-                      <span className="text-[11px] font-mono font-semibold tracking-wider text-slate-400">
+                      <h3 className="text-[11px] font-mono font-semibold tracking-wider text-slate-400">
                         {cap.num} — {cap.title}
-                      </span>
+                      </h3>
                     </div>
 
                     {/* Bullet Items */}

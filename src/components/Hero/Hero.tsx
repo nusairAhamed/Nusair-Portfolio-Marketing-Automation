@@ -79,6 +79,7 @@ export const Hero: React.FC = () => {
     <section
       ref={containerRef}
       id="hero"
+      aria-labelledby="hero-heading"
       className="relative min-h-[100dvh] flex flex-col justify-center py-[100px] hero-gradient-bg overflow-hidden"
     >
       {/* Subtle atmospheric ambient glow */}
@@ -102,6 +103,7 @@ export const Hero: React.FC = () => {
 
               {/* Dominant Headline */}
               <h1
+                id="hero-heading"
                 ref={headlineRef}
                 className="text-4xl sm:text-5xl md:text-5xl lg:text-[clamp(2.5rem,3.6vw,4.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-3 sm:mb-4"
               >
@@ -149,6 +151,8 @@ export const Hero: React.FC = () => {
                 <img
                   src="/assets/nusair.jpg"
                   alt="Nusair Ahamed - Senior HubSpot Specialist specializing in Marketing Hub, Email & Automation"
+                  loading="eager"
+                  fetchPriority="high"
                   className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                 />
               </div>

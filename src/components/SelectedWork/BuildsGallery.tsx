@@ -24,9 +24,11 @@ const BuildCardItem: React.FC<{
   }
 
   return (
-    <div
+    <button
+      type="button"
       onClick={() => onSelectBuild(build)}
-      className={`build-preview-card group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/60 shadow-xs cursor-pointer ${
+      aria-label={`View ${build.title}`}
+      className={`build-preview-card group relative rounded-2xl sm:rounded-3xl overflow-hidden bg-slate-950 border border-slate-200/60 shadow-xs cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C6F135] ${
         hasTwoBuilds
           ? 'h-[280px] sm:h-[330px] lg:h-[400px]'
           : 'h-[260px] sm:h-[300px] lg:h-[360px]'
@@ -65,7 +67,7 @@ const BuildCardItem: React.FC<{
           {build.title}
         </span>
       </div>
-    </div>
+    </button>
   );
 };
 
@@ -76,9 +78,7 @@ export const BuildsGallery: React.FC<BuildsGalleryProps> = ({
   imageScale,
 }) => {
   const [slideIndex, setSlideIndex] = useState(0);
-  const [isDesktop, setIsDesktop] = useState(() =>
-    typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
-  );
+  const [isDesktop, setIsDesktop] = useState(true);
   const touchStartX = useRef<number | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 

@@ -170,12 +170,16 @@ export const SelectedWorkHorizontal: React.FC = () => {
   return (
     <section
       id="selected-work"
+      aria-labelledby="selected-work-heading"
       className="py-[100px] bg-white border-t border-slate-200/60 relative overflow-x-clip"
     >
       {/* Section Heading */}
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-6 sm:mb-8">
         <SectionBadge label="/ 03 — SELECTED WORK" className="mb-2 sm:mb-2.5" />
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-2 sm:mb-2.5">
+        <h2
+          id="selected-work-heading"
+          className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-2 sm:mb-2.5"
+        >
           Real projects. Real impact.
         </h2>
         <p className="text-sm sm:text-base lg:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">
@@ -248,6 +252,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
         <AnimatePresence mode="popLayout" custom={direction} initial={false}>
           <motion.div
             key={activeProject.id}
+            role="tabpanel"
             custom={direction}
             variants={prefersReducedMotion ? undefined : slideVariants}
             initial={prefersReducedMotion ? false : 'enter'}

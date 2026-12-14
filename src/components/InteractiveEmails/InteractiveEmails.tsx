@@ -134,13 +134,17 @@ export const InteractiveEmails: React.FC = () => {
     <section
       ref={sectionRef}
       id="interactive-emails"
+      aria-labelledby="interactive-emails-heading"
       className="py-[100px] bg-[#FBFBFB] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Section Header */}
         <div ref={headerRef} className="max-w-3xl mb-6 sm:mb-8">
           <SectionBadge label="/ 02 — INTERACTIVE EMAIL" className="mb-2 sm:mb-2.5" />
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-1.5">
+          <h2
+            id="interactive-emails-heading"
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-1.5"
+          >
             When email doesn't have to be static.
           </h2>
           <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">

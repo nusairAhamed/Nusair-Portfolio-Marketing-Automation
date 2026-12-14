@@ -5,6 +5,9 @@ import { gsap, ScrollTrigger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 import { Check } from 'lucide-react';
 
+const useIsomorphicLayoutEffect =
+  typeof window !== 'undefined' ? useLayoutEffect : useEffect;
+
 export const ProcessTimeline: React.FC = () => {
   const containerRef = useRef<HTMLElement>(null);
   const desktopTrackWrapperRef = useRef<HTMLDivElement>(null);
@@ -21,9 +24,19 @@ export const ProcessTimeline: React.FC = () => {
   const [lineGeometry, setLineGeometry] = useState<{ top: number; height: number } | null>(null);
   const [mobileLineGeometry, setMobileLineGeometry] = useState<{ top: number; height: number } | null>(null);
 
-  // State to track activated steps
+  // State to track activated steps and active viewport layout (avoids duplicate <h3> tags in DOM)
   const [activeStepIndices, setActiveStepIndices] = useState<number[]>([0]);
+  const [isDesktop, setIsDesktop] = useState(true);
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mql = window.matchMedia('(min-width: 1024px)');
+    const onChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mql.matches);
+    mql.addEventListener('change', onChange);
+    return () => mql.removeEventListener('change', onChange);
+  }, []);
 
   const currentActiveIndex = Math.max(...activeStepIndices);
 
@@ -60,9 +73,9 @@ export const ProcessTimeline: React.FC = () => {
     }
   };
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     updateLineGeometry();
-  }, []);
+  }, [isDesktop]);
 
   useEffect(() => {
     updateLineGeometry();
@@ -220,12 +233,13 @@ export const ProcessTimeline: React.FC = () => {
     });
 
     return () => mm.revert();
-  }, [prefersReducedMotion, lineGeometry, mobileLineGeometry]);
+  }, [prefersReducedMotion, lineGeometry, mobileLineGeometry, isDesktop]);
 
   return (
     <section
       ref={containerRef}
       id="process"
+      aria-labelledby="process-heading"
       className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/70 relative overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
@@ -234,7 +248,10 @@ export const ProcessTimeline: React.FC = () => {
         {/* ============================================================ */}
         <div className="max-w-4xl mb-14 sm:mb-16 lg:mb-20">
           <SectionBadge label="/ 05 — PROCESS" className="mb-4" />
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4">
+          <h2
+            id="process-heading"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
+          >
             How I turn marketing requirements into production-ready HubSpot campaigns
           </h2>
           <p className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
@@ -247,9 +264,10 @@ export const ProcessTimeline: React.FC = () => {
         {/* ============================================================ */}
         <div className="relative">
           {/* ---------------------------------------------------------- */}
-          {/* DESKTOP ALTERNATING TIMELINE (lg:block) */}
+          {/* DESKTOP ALTERNATING TIMELINE (min-width: 1024px) */}
           {/* ---------------------------------------------------------- */}
-          <div ref={desktopTrackWrapperRef} className="hidden lg:block relative">
+          {isDesktop ? (
+          <div ref={desktopTrackWrapperRef} className="relative">
             {/* Central Timeline Vertical Track (starts at Node 01 center, ends at Node 05 center) */}
             {lineGeometry ? (
               <div
@@ -412,11 +430,11 @@ export const ProcessTimeline: React.FC = () => {
               })}
             </div>
           </div>
-
-          {/* ---------------------------------------------------------- */}
-          {/* MOBILE TIMELINE (< 1024px: Left Track, Right Content) */}
-          {/* ---------------------------------------------------------- */}
-          <div ref={mobileTrackWrapperRef} className="block lg:hidden relative pl-10 sm:pl-14">
+          ) : (
+          /* ---------------------------------------------------------- */
+          /* MOBILE TIMELINE (< 1024px: Left Track, Right Content) */
+          /* ---------------------------------------------------------- */
+          <div ref={mobileTrackWrapperRef} className="relative pl-10 sm:pl-14">
             {/* Left Vertical Line Track */}
             {mobileLineGeometry ? (
               <div
@@ -516,6 +534,7 @@ export const ProcessTimeline: React.FC = () => {
               })}
             </div>
           </div>
+          )}
         </div>
       </div>
     </section>
