@@ -103,21 +103,21 @@ export const About: React.FC = () => {
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
 
           <div className="max-w-5xl relative z-10">
-            {/* Monospace Section Label */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[#C6F135] text-xs font-mono font-bold tracking-widest uppercase mb-6 border border-white/10">
-              <span>04 / ABOUT ME</span>
+            {/* Eyebrow Section Label */}
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#C6F135] uppercase mb-4">
+              <span>/ 04 — ABOUT ME</span>
             </div>
 
             {/* Dominant Headline */}
             <h2
               id="about-heading"
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-7 max-w-4xl"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1] mb-4 max-w-4xl"
             >
               I work where design, code and marketing meet.
             </h2>
 
             {/* Intro Copy (Compact & Focused) */}
-            <div className="space-y-4 text-base sm:text-lg text-slate-300 font-normal leading-relaxed mb-12 max-w-4xl">
+            <div className="space-y-4 text-lg sm:text-xl text-slate-300 font-normal leading-relaxed mb-12 sm:mb-14 lg:mb-16 max-w-4xl">
               <p>
                 I specialize in HubSpot Marketing Hub, automated nurture workflows, and responsive email development
                 that connect CRM strategy, visual design, and real-world inbox delivery.

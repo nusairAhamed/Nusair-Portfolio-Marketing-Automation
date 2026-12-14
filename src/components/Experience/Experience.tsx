@@ -68,7 +68,7 @@ export const Experience: React.FC = () => {
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
         {/* Section Header */}
-        <div ref={headerRef} className="max-w-3xl mb-16 md:mb-20">
+        <div ref={headerRef} className="max-w-3xl mb-12 sm:mb-14 lg:mb-16">
           <SectionBadge label="/ 06 — EXPERIENCE" className="mb-4" />
           <h2
             id="experience-heading"

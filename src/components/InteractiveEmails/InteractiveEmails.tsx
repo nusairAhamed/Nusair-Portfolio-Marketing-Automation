@@ -159,16 +159,16 @@ export const InteractiveEmails: React.FC = () => {
       className="py-[100px] bg-[#FBFBFB] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Compact Section Header */}
-        <div ref={headerRef} className="max-w-3xl mb-6 sm:mb-8">
-          <SectionBadge label="/ 02 — INTERACTIVE EMAIL" className="mb-2 sm:mb-2.5" />
+        {/* Section Header */}
+        <div ref={headerRef} className="mb-12 sm:mb-14 lg:mb-16">
+          <SectionBadge label="/ 02 — INTERACTIVE EMAIL" className="mb-4" />
           <h2
             id="interactive-emails-heading"
-            className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 leading-tight mb-1.5"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
           >
             When email doesn't have to be static.
           </h2>
-          <p className="text-sm sm:text-base text-slate-600 font-normal leading-relaxed">
+          <p className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
             Interactive email experiences built beyond traditional static campaigns.
           </p>
         </div>

@@ -1,0 +1,20 @@
+# Nusair Ahamed — Senior HubSpot Specialist & Email Developer
+
+> Portfolio of Nusair Ahamed, a Senior HubSpot Specialist and EDM Engineer with 6+ years of experience building Marketing Hub workflows, HubL templates, responsive HTML emails, and marketing automation across HubSpot, Salesforce Marketing Cloud, Adobe Campaign, Mailchimp, Insider, Taxi for Email, and LuxSci.
+
+## Portfolio Sections
+
+- [Home & Overview](https://imnusair.com/): Introduction, core HubSpot Marketing Hub and email development focus, and enterprise ESP platform stack.
+- [Interactive Email Showcase](https://imnusair.com/#interactive-emails): Kinetic and progressive-enhancement inbox experiences including interactive colour pickers, feature hotspots, responsive media switching, and dark mode compatibility.
+- [Selected Work](https://imnusair.com/#selected-work): Production HTML email and EDM campaigns for Nissan Australia & New Zealand (70+ EDM builds), Officeworks Australia (150+ EDM builds), KFC Australia (40+ email templates), and Mitsubishi Motors (30+ EDM builds).
+- [About](https://imnusair.com/#about): Core capabilities spanning HubSpot Marketing Hub automation, responsive HTML email engineering, and cross-client Email on Acid / Litmus QA.
+- [Process](https://imnusair.com/#process): Six-stage delivery workflow covering discovery, campaign planning, HubL/HTML build, workflow automation, cross-client QA, and optimization.
+- [Career Experience](https://imnusair.com/#experience): Background including Senior EDM Engineer at Maytech Technologies, Senior Software Engineer at SwivelTech, Programme Coordinator / Assistant Lecturer at ESOFT Metro Campus, and WordPress / HubSpot Specialist work.
+- [Contact](https://imnusair.com/#contact): Direct inquiry channels for HubSpot Marketing Hub, responsive email development, and automation projects.
+
+## Contact & Profiles
+
+- [LinkedIn Profile](https://www.linkedin.com/in/nusair-ahamed/): Professional experience and background.
+- [WhatsApp (+94 75 2659 623)](https://wa.me/94752659623): Direct messaging for project inquiries.
+- [Email (nus.ahamed@gmail.com)](mailto:nus.ahamed@gmail.com): Direct email contact.
+- [Sitemap](https://imnusair.com/sitemap.xml): XML sitemap for site indexing.

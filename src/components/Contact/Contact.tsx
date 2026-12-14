@@ -77,16 +77,16 @@ export const Contact: React.FC = () => {
           <div className="absolute -bottom-16 -left-16 w-72 h-72 bg-lime-200/40 rounded-full blur-3xl pointer-events-none" />
 
           <div ref={contentRef} className="max-w-3xl relative z-10">
-            <SectionBadge label="/ 07 — GET IN TOUCH" className="mb-6 text-slate-800" />
+            <SectionBadge label="/ 07 — GET IN TOUCH" className="mb-4 text-slate-800" />
 
             <h2
               id="contact-heading"
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08] mb-6"
+              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
             >
               Have something to build?
             </h2>
 
-            <p className="text-base sm:text-xl text-slate-700 font-normal leading-relaxed mb-10 max-w-xl">
+            <p className="text-lg sm:text-xl text-slate-700 font-normal leading-relaxed mb-10 max-w-xl">
               Let's talk about HubSpot Marketing Hub, email development, or marketing automation.
             </p>
 
