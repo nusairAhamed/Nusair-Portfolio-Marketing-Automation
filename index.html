@@ -14,17 +14,19 @@
     />
     <meta name="author" content="Nusair Ahamed" />
     <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://imnusair.com/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Nusair Ahamed Portfolio" />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://imnusair.com/" />
     <meta property="og:title" content="Nusair Ahamed — Senior HubSpot Specialist &amp; Email Developer" />
     <meta
       property="og:description"
       content="Senior HubSpot Specialist with 6+ years building Marketing Hub workflows, HubL templates, and responsive HTML emails across enterprise ESP platforms."
     />
-    <meta property="og:image" content="/assets/nusair.jpg" />
+    <meta property="og:image" content="https://imnusair.com/assets/nusair.jpg" />
     <meta property="og:image:alt" content="Nusair Ahamed — Senior HubSpot Specialist" />
 
     <!-- Twitter Card -->
@@ -34,7 +36,7 @@
       name="twitter:description"
       content="Senior HubSpot Specialist with 6+ years building Marketing Hub workflows, HubL templates, and responsive HTML emails across enterprise ESP platforms."
     />
-    <meta name="twitter:image" content="/assets/nusair.jpg" />
+    <meta name="twitter:image" content="https://imnusair.com/assets/nusair.jpg" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
@@ -42,11 +44,12 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Nusair Ahamed",
+        "url": "https://imnusair.com/",
         "jobTitle": "Senior HubSpot Specialist",
         "description": "Senior HubSpot Specialist specializing in Marketing Hub, HubL templates, responsive HTML email development, and marketing automation workflows.",
         "email": "mailto:nus.ahamed@gmail.com",
         "telephone": "+94752659623",
-        "image": "/assets/nusair.jpg",
+        "image": "https://imnusair.com/assets/nusair.jpg",
         "sameAs": [
           "https://www.linkedin.com/in/nusair-ahamed/"
         ],
@@ -61,10 +64,24 @@
       }
     </script>
 
-    <!-- Google Fonts: Plus Jakarta Sans (Clean, high-end editorial geometry) -->
+    <!-- Preload critical LCP hero portrait -->
+    <link rel="preload" as="image" href="/assets/nusair.jpg" fetchpriority="high" />
+
+    <!-- Google Fonts: Plus Jakarta Sans (non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
   </head>
   <body class="bg-[#FBFBFB] text-[#0F172A] font-sans antialiased selection:bg-[#C6F135] selection:text-[#0F172A] overflow-x-hidden">
     <div id="root"><!--app-html--></div>

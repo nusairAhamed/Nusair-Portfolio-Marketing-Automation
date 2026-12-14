@@ -1,11 +1,14 @@
-import React, { useState } from 'react';
+import React, { Suspense, lazy, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Mail } from 'lucide-react';
 import { clientProjects, allEmailBuilds, EmailBuild } from '../../data/projects';
-import { ProjectLightbox } from './ProjectLightbox';
 import { BuildsGallery } from './BuildsGallery';
 import { SectionBadge } from '../UI/SectionBadge';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
+
+const ProjectLightbox = lazy(() =>
+  import('./ProjectLightbox').then((module) => ({ default: module.ProjectLightbox }))
+);
 
 const brandButtonThemes: Record<
   string,
@@ -75,6 +78,8 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
           <img
             src="/assets/clients/nissan.png"
             alt="Nissan logo"
+            loading="lazy"
+            decoding="async"
             className="h-16 sm:h-[72px] w-auto object-contain scale-[1.2] origin-left"
           />
         </div>
@@ -85,6 +90,8 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
           <img
             src="/assets/clients/officeworks.png"
             alt="Officeworks logo"
+            loading="lazy"
+            decoding="async"
             className="h-7 sm:h-8 w-auto max-w-[165px] object-contain object-left"
           />
         </div>
@@ -95,6 +102,8 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
           <img
             src="/assets/clients/kfc.png"
             alt="KFC logo"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain"
           />
         </div>
@@ -106,6 +115,8 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
           <img
             src="/assets/clients/mitsubishi.png"
             alt="Mitsubishi logo"
+            loading="lazy"
+            decoding="async"
             className="h-16 sm:h-[72px] w-auto object-contain scale-[1.16] origin-left"
           />
         </div>
@@ -300,15 +311,19 @@ export const SelectedWorkHorizontal: React.FC = () => {
         </AnimatePresence>
       </div>
 
-      {/* Full Image Lightbox */}
-      <ProjectLightbox
-        project={activeBuild}
-        currentIndex={currentIndex}
-        totalCount={allEmailBuilds.length}
-        onClose={() => setActiveBuild(null)}
-        onNext={handleNext}
-        onPrev={handlePrev}
-      />
+      {/* Full Image Lightbox (lazy-loaded on first build selection) */}
+      {activeBuild !== null && (
+        <Suspense fallback={null}>
+          <ProjectLightbox
+            project={activeBuild}
+            currentIndex={currentIndex}
+            totalCount={allEmailBuilds.length}
+            onClose={() => setActiveBuild(null)}
+            onNext={handleNext}
+            onPrev={handlePrev}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

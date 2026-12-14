@@ -12,6 +12,7 @@ export const InteractiveEmails: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(true);
   const [progress, setProgress] = useState(0);
   const [imageErrors, setImageErrors] = useState<Record<string, boolean>>({});
+  const [hasEnteredView, setHasEnteredView] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -20,13 +21,33 @@ export const InteractiveEmails: React.FC = () => {
   const prefersReducedMotion = usePrefersReducedMotion();
   const activeProject = emailProjects[activeProjectIndex];
 
-  // Preload all GIF assets on mount so transitions are instant
+  // Track when section approaches viewport so multi-MB GIF demos do not block initial load
   useEffect(() => {
-    emailProjects.forEach((project) => {
-      const img = new Image();
-      img.src = project.image;
-    });
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setHasEnteredView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '250px 0px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
+
+  // Preload only the upcoming demo asset once the user nears this section
+  useEffect(() => {
+    if (!hasEnteredView) return;
+    const nextProject = emailProjects[(activeProjectIndex + 1) % emailProjects.length];
+    if (!nextProject) return;
+    const img = new Image();
+    img.src = nextProject.image;
+  }, [hasEnteredView, activeProjectIndex]);
 
   // GSAP ScrollTrigger Entrance Animation for Section Header & Content
   useEffect(() => {
@@ -233,7 +254,7 @@ export const InteractiveEmails: React.FC = () => {
                     alt={activeProject.title}
                     onError={() => handleImageError(activeProject.id)}
                     className="w-full h-full object-contain max-h-[360px] sm:max-h-[400px] lg:max-h-[440px] xl:max-h-[480px] rounded-xl transition-opacity duration-300 select-none"
-                    loading="eager"
+                    loading="lazy"
                     decoding="async"
                   />
                 ) : (
