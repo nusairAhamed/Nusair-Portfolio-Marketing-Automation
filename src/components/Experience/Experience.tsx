@@ -66,17 +66,17 @@ export const Experience: React.FC = () => {
       aria-labelledby="experience-heading"
       className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/70 relative overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div ref={headerRef} className="max-w-3xl mb-12 sm:mb-14 lg:mb-16">
           <SectionBadge label="/ 06 — EXPERIENCE" className="mb-4" />
           <h2
             id="experience-heading"
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
+            className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
           >
             Experience
           </h2>
-          <p className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed">
+          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
             6+ years across HubSpot Marketing Hub, marketing automation and email engineering.
           </p>
         </div>

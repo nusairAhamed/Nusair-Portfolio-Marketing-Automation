@@ -2,10 +2,10 @@ import React from 'react';
 import { useLenis } from './hooks/useLenis';
 import { FloatingNav } from './components/Navigation/FloatingNav';
 import { Hero } from './components/Hero/Hero';
-import { InteractiveEmails } from './components/InteractiveEmails/InteractiveEmails';
 import { SelectedWorkHorizontal } from './components/SelectedWork/SelectedWorkHorizontal';
-import { About } from './components/About/About';
-import { ProcessTimeline } from './components/Process/ProcessTimeline';
+import { EmailShowcase } from './components/EmailShowcase/EmailShowcase';
+import { HubSpotAutomation } from './components/HubSpot/HubSpotAutomation';
+import { WebDevelopment } from './components/Web/WebDevelopment';
 import { Experience } from './components/Experience/Experience';
 import { Contact } from './components/Contact/Contact';
 import { Footer } from './components/Footer/Footer';
@@ -27,17 +27,17 @@ export const App: React.FC = () => {
         {/* 01 — Hero (with embedded platform logos moving slider) */}
         <Hero />
 
-        {/* 02 — Interactive Email Experiences */}
-        <InteractiveEmails />
+        {/* 02 — Interactive Email Showcase */}
+        <EmailShowcase />
 
         {/* 03 — Selected Work (Button-Driven Horizontal Showcase & Lightbox) */}
         <SelectedWorkHorizontal />
 
-        {/* 04 — About & Philosophy */}
-        <About />
+        {/* 04 — HubSpot & Marketing Automation */}
+        <HubSpotAutomation />
 
-        {/* 05 — Process Timeline (Vertical Editorial Steps) */}
-        <ProcessTimeline />
+        {/* 05 — Web Development & WordPress */}
+        <WebDevelopment />
 
         {/* 06 — Professional Experience */}
         <Experience />

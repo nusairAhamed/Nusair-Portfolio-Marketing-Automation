@@ -105,7 +105,7 @@ export const About: React.FC = () => {
           <div className="max-w-5xl relative z-10">
             {/* Eyebrow Section Label */}
             <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.2em] text-[#C6F135] uppercase mb-4">
-              <span>/ 04 — ABOUT ME</span>
+              <span>/ 07 — ABOUT ME</span>
             </div>
 
             {/* Dominant Headline */}

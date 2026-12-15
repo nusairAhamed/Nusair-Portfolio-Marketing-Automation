@@ -8,10 +8,10 @@ interface FloatingNavProps {
 }
 
 const navItems = [
-  { label: 'Interactive', href: '#interactive-emails' },
+  { label: 'Email', href: '#email-showcase' },
   { label: 'Work', href: '#selected-work' },
-  { label: 'About', href: '#about' },
-  { label: 'Process', href: '#process' },
+  { label: 'HubSpot', href: '#hubspot-automation' },
+  { label: 'Web', href: '#web-development' },
   { label: 'Experience', href: '#experience' },
 ];
 
@@ -141,10 +141,10 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
       <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-3 sm:pt-6 transition-all duration-300 pointer-events-none">
         <nav
           ref={navRef}
-          className={`pointer-events-auto relative overflow-hidden flex items-center justify-between transition-all duration-300 rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 ${
+          className={`pointer-events-auto relative overflow-hidden flex items-center justify-between gap-4 transition-all duration-300 rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 ${
             isScrolled
-              ? 'w-full max-w-5xl glass-nav shadow-[0_8px_30px_rgb(0,0,0,0.08)] py-2 sm:py-2.5 scale-[0.98]'
-              : 'w-full max-w-6xl bg-white/70 backdrop-blur-md border border-black/[0.06] shadow-sm'
+              ? 'w-full max-w-6xl glass-nav shadow-[0_10px_32px_rgba(15,23,42,0.12)] py-2 sm:py-2.5 scale-[0.985]'
+              : 'w-full max-w-6xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm'
           }`}
           aria-label="Main Navigation"
         >
@@ -164,8 +164,8 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
               <span className="text-sm font-bold tracking-tight text-slate-900 group-hover:text-black transition-colors">
                 Nusair Ahamed
               </span>
-              <span className="text-[10px] font-medium tracking-wider text-slate-400 hidden sm:inline uppercase font-mono">
-                Senior HubSpot Specialist
+              <span className="text-[10px] font-semibold tracking-wider text-slate-600 hidden sm:inline uppercase font-mono">
+                SENIOR EMAIL DEVELOPER / HUBSPOT SPECIALIST
               </span>
             </div>
           </a>
@@ -180,8 +180,8 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
                   onClick={() => handleNavClick(item.href)}
                   className={`relative text-xs lg:text-sm px-2.5 lg:px-3.5 py-1.5 rounded-full transition-colors group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c6f135] ${
                     isActive
-                      ? 'text-slate-900 font-semibold'
-                      : 'text-slate-600 hover:text-slate-900 font-medium'
+                      ? 'text-slate-950 font-semibold'
+                      : 'text-slate-700 hover:text-slate-950 font-medium'
                   }`}
                   aria-current={isActive ? 'page' : undefined}
                 >

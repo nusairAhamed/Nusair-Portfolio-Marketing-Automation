@@ -1,4 +1,5 @@
 import React from 'react';
+import { Code2, Layers } from 'lucide-react';
 import { TactileButton } from '../UI/TactileButton';
 import { platformsData } from '../../data/platforms';
 
@@ -24,35 +25,65 @@ export const Hero: React.FC = () => {
       {/* Main Unified Hero Flow (Grid in center) */}
       <div className="w-full flex-1 flex flex-col justify-center my-auto">
         {/* Main Hero Content */}
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-2 sm:py-3">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
+        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Column: Editorial Content */}
-            <div className="lg:col-span-7 flex flex-col items-start text-left">
+            <div className="lg:col-span-8 flex flex-col items-start text-left">
               {/* Top Monospace Label with Lime Dot */}
-              <div className="mb-2.5 sm:mb-3">
+              <div className="mb-4 sm:mb-5">
                 <span className="inline-flex items-center gap-2 sm:gap-2.5 text-[11px] sm:text-xs font-mono font-bold tracking-widest text-slate-500 uppercase">
                   <span className="w-2 h-2 rounded-full bg-[#C6F135] shrink-0 shadow-[0_0_10px_rgba(198,241,53,0.8)]" />
-                  SENIOR HUBSPOT SPECIALIST · MARKETING HUB · EMAIL · AUTOMATION
+                  SENIOR EMAIL DEVELOPER / EDM ENGINEER · HUBSPOT SPECIALIST
                 </span>
               </div>
 
               {/* Dominant Headline */}
               <h1
                 id="hero-heading"
-                className="text-4xl sm:text-5xl md:text-5xl lg:text-[clamp(2.5rem,3.6vw,4.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-3 sm:mb-4"
+                className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.16] space-y-1 mb-5 sm:mb-6"
               >
-                Building email experiences <span className="block text-slate-400 font-normal italic">beyond the inbox.</span>
+                <span className="block">Email engineering.</span>
+                <span className="block">HubSpot expertise.</span>
+                <span className="block">
+                  Built for{' '}
+                  <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
+                    real-world marketing.
+                  </span>
+                </span>
               </h1>
 
-              {/* Exact Subtitle */}
+              {/* Subtitle */}
               <p
-                className="text-base sm:text-lg lg:text-xl text-slate-600 font-normal leading-relaxed max-w-xl mb-5 sm:mb-6"
+                className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-2xl mb-6 sm:mb-8"
               >
-                Senior HubSpot Specialist specializing in Marketing Hub, responsive email development, and marketing automation workflows.
+                I build custom HTML email experiences, HubSpot CRM and automation solutions, and campaign-ready landing pages for international teams.
               </p>
 
+              {/* Experience & Capability Highlights */}
+              <div className="flex flex-wrap items-center gap-6 sm:gap-10 mb-7 sm:mb-9">
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0">
+                    <Code2 className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="leading-snug space-y-0.5">
+                    <div className="text-sm sm:text-base font-bold text-slate-900">10+ years</div>
+                    <div className="text-xs sm:text-sm text-slate-600">in software development</div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3.5">
+                  <div className="w-10 h-10 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0">
+                    <Layers className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="leading-snug space-y-0.5">
+                    <div className="text-sm sm:text-base font-bold text-slate-900">Email development ·</div>
+                    <div className="text-sm sm:text-base font-bold text-slate-900">Marketing automation</div>
+                  </div>
+                </div>
+              </div>
+
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
                 <TactileButton
                   variant="lime"
                   size="lg"
@@ -76,13 +107,13 @@ export const Hero: React.FC = () => {
             </div>
 
             {/* Right Column: Clean Rounded Portrait (Centered in Column) */}
-            <div className="lg:col-span-5 flex justify-center items-center">
+            <div className="lg:col-span-4 flex justify-center items-center">
               <div
-                className="relative w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[320px] xl:max-w-[350px] max-h-[30vh] sm:max-h-[34vh] lg:max-h-[38vh] aspect-[4/5] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-white shadow-[0_20px_50px_rgba(15,23,42,0.08)] border border-slate-200/80 group mx-auto"
+                className="relative w-full max-w-[240px] sm:max-w-[280px] lg:max-w-[300px] xl:max-w-[330px] max-h-[30vh] sm:max-h-[34vh] lg:max-h-[38vh] aspect-[4/5] rounded-[24px] sm:rounded-[32px] overflow-hidden bg-white shadow-[0_20px_50px_rgba(15,23,42,0.08)] border border-slate-200/80 group mx-auto"
               >
                 <img
                   src="/assets/nusair.jpg"
-                  alt="Nusair Ahamed - Senior HubSpot Specialist specializing in Marketing Hub, Email & Automation"
+                  alt="Nusair Ahamed - Senior Email Developer, EDM Engineer & HubSpot Specialist"
                   width={1024}
                   height={969}
                   loading="eager"

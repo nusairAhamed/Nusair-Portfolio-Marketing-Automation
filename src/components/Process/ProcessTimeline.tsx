@@ -247,7 +247,7 @@ export const ProcessTimeline: React.FC = () => {
         {/* SECTION INTRO */}
         {/* ============================================================ */}
         <div className="max-w-4xl mb-12 sm:mb-14 lg:mb-16">
-          <SectionBadge label="/ 05 — PROCESS" className="mb-4" />
+          <SectionBadge label="/ 08 — PROCESS" className="mb-4" />
           <h2
             id="process-heading"
             className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"

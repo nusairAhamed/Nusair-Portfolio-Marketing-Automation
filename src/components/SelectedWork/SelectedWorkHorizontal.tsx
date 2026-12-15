@@ -185,21 +185,21 @@ export const SelectedWorkHorizontal: React.FC = () => {
       className="py-[100px] bg-white border-t border-slate-200/60 relative overflow-x-clip"
     >
       {/* Section Heading */}
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-14 lg:mb-16">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-14 lg:mb-16">
         <SectionBadge label="/ 03 — SELECTED WORK" className="mb-4" />
         <h2
           id="selected-work-heading"
-          className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.1] mb-4"
+          className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
         >
           Real projects. Real impact.
         </h2>
-        <p className="text-lg sm:text-xl text-slate-600 font-normal leading-relaxed max-w-3xl">
+        <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed max-w-3xl">
           A few products, workflows and interfaces I&apos;ve helped make clearer.
         </p>
       </div>
 
       {/* Client Quick-Navigation Buttons (Logo + Name + Build Count) */}
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
         <div
           role="tablist"
           aria-label="Navigate client projects"
@@ -259,7 +259,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
       </div>
 
       {/* Horizontal Slide Stage (fits active card height with zero extra whitespace) */}
-      <div className="w-full px-4 sm:px-6 lg:px-8 relative overflow-x-clip py-2">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-x-clip py-2">
         <AnimatePresence mode="popLayout" custom={direction} initial={false}>
           <motion.div
             key={activeProject.id}
@@ -275,7 +275,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
                 : { duration: 0.45, ease: [0.22, 1, 0.36, 1] }
             }
             style={{ backgroundColor: activeProject.cardTheme.bgColor }}
-            className={`flex flex-col relative w-full max-w-6xl mx-auto rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] border ${activeProject.cardTheme.border} pt-4 sm:pt-5 px-5 sm:px-7 lg:px-8 pb-5 sm:pb-6 lg:pb-7 shadow-[0_24px_50px_-12px_rgba(15,23,42,0.12),0_8px_20px_-4px_rgba(15,23,42,0.05)] will-change-transform`}
+            className={`flex flex-col relative w-full rounded-[28px] sm:rounded-[36px] lg:rounded-[40px] border ${activeProject.cardTheme.border} pt-4 sm:pt-5 px-5 sm:px-7 lg:px-8 pb-5 sm:pb-6 lg:pb-7 shadow-[0_24px_50px_-12px_rgba(15,23,42,0.12),0_8px_20px_-4px_rgba(15,23,42,0.05)] will-change-transform`}
           >
             {/* Eyebrow Label & Metrics Pill */}
             <div className="flex items-center justify-between gap-4 mb-1.5 sm:mb-2">

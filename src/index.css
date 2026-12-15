@@ -34,10 +34,10 @@
 
 /* Glassmorphism & Soft Lighting Utilities */
 .glass-nav {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(15, 23, 42, 0.07);
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(15, 23, 42, 0.1);
 }
 
 .glass-pill {
@@ -117,6 +117,39 @@
 
 .animate-pulse-glow {
   animation: pulse-glow 7s ease-in-out infinite;
+}
+
+/* Floating tech badge gentle levitation */
+@keyframes float-bob {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.animate-float-bob {
+  animation: float-bob 4.4s ease-in-out infinite;
+}
+
+/* Periodic glossy glare streak across floating icon badges */
+@keyframes icon-glare {
+  0%, 60% {
+    transform: translateX(-165%) skewX(-22deg);
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.95;
+  }
+  84%, 100% {
+    transform: translateX(225%) skewX(-22deg);
+    opacity: 0;
+  }
+}
+
+.animate-icon-glare {
+  animation: icon-glare 4.8s ease-in-out infinite;
 }
 
 /* Reduced motion support */

@@ -1,14 +1,14 @@
-# Nusair Ahamed — Senior HubSpot Specialist & Email Developer
+# Nusair Ahamed — Senior Email Developer, EDM Engineer & HubSpot Specialist
 
-> Portfolio of Nusair Ahamed, a Senior HubSpot Specialist and EDM Engineer with 6+ years of experience building Marketing Hub workflows, HubL templates, responsive HTML emails, and marketing automation across HubSpot, Salesforce Marketing Cloud, Adobe Campaign, Mailchimp, Insider, Taxi for Email, and LuxSci.
+> Portfolio of Nusair Ahamed, a Senior Email Developer, EDM Engineer, and HubSpot Specialist with 10+ years in software development, building custom HTML email experiences, HubSpot CRM and automation solutions, and campaign-ready landing pages across HubSpot, Salesforce Marketing Cloud, Adobe Campaign, Mailchimp, Insider, Taxi for Email, and LuxSci.
 
 ## Portfolio Sections
 
 - [Home & Overview](https://imnusair.com/): Introduction, core HubSpot Marketing Hub and email development focus, and enterprise ESP platform stack.
-- [Interactive Email Showcase](https://imnusair.com/#interactive-emails): Kinetic and progressive-enhancement inbox experiences including interactive colour pickers, feature hotspots, responsive media switching, and dark mode compatibility.
+- [Interactive Email Showcase](https://imnusair.com/#email-showcase): Custom HTML email development, responsive layouts, dark & light mode support, Outlook desktop optimisation, and interactive email experiences (colour pickers, hotspots, responsive media) with graceful fallbacks.
 - [Selected Work](https://imnusair.com/#selected-work): Production HTML email and EDM campaigns for Nissan Australia & New Zealand (70+ EDM builds), Officeworks Australia (150+ EDM builds), KFC Australia (40+ email templates), and Mitsubishi Motors (30+ EDM builds).
-- [About](https://imnusair.com/#about): Core capabilities spanning HubSpot Marketing Hub automation, responsive HTML email engineering, and cross-client Email on Acid / Litmus QA.
-- [Process](https://imnusair.com/#process): Six-stage delivery workflow covering discovery, campaign planning, HubL/HTML build, workflow automation, cross-client QA, and optimization.
+- [HubSpot & Marketing Automation](https://imnusair.com/#hubspot-automation): End-to-end HubSpot implementation across CRM management, HubL email templates, automated workflows, campaign landing pages, forms/CTAs, and dashboards.
+- [Web Development & WordPress](https://imnusair.com/#web-development): Standalone campaign landing pages (Figma to HTML, Bootstrap, Tailwind CSS, JavaScript) and custom WordPress theme development (ACF / SCF, Elementor, WPBakery, maintenance).
 - [Career Experience](https://imnusair.com/#experience): Background including Senior EDM Engineer at Maytech Technologies, Senior Software Engineer at SwivelTech, Programme Coordinator / Assistant Lecturer at ESOFT Metro Campus, and WordPress / HubSpot Specialist work.
 - [Contact](https://imnusair.com/#contact): Direct inquiry channels for HubSpot Marketing Hub, responsive email development, and automation projects.
 
