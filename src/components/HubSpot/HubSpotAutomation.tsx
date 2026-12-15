@@ -21,33 +21,44 @@ import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 const coreFeatures = [
   {
     icon: Users,
-    title: 'HubSpot CRM',
-    description: 'Contact management, properties and data migration',
+    title: 'HubSpot CRM Implementation',
+    description:
+      'CRM configuration, contact management, custom properties, data organisation and contact migration.',
   },
   {
     icon: Mail,
-    title: 'Email Development',
-    description: 'Custom HTML & HubL templates, reusable modules',
+    title: 'Custom Email Development',
+    description:
+      'Reusable HubL email templates, custom modules and responsive email experiences built within HubSpot.',
   },
   {
     icon: GitBranch,
-    title: 'Workflows & Automation',
-    description: 'Lead nurturing, segmentation and campaign automation',
+    title: 'Workflows & Marketing Automation',
+    description:
+      'Automated customer journeys, lead nurturing, segmentation, conditional branching and lifecycle-based communications.',
   },
   {
     icon: Layout,
-    title: 'Landing Pages',
-    description: 'Custom landing pages, templates and campaign pages',
+    title: 'Landing Pages & CMS Development',
+    description:
+      'Custom HubSpot landing pages, templates and content experiences tailored to campaign requirements.',
   },
   {
     icon: ClipboardList,
-    title: 'Forms & CTAs',
-    description: 'Lead capture, CTAs and conversion optimisation',
+    title: 'Forms, CTAs & Lead Generation',
+    description:
+      'Custom forms, CTA implementation, lead capture and conversion-focused campaign experiences.',
   },
   {
     icon: BarChart3,
-    title: 'Reporting & Dashboards',
-    description: 'Marketing performance, custom reports and insights',
+    title: 'Reporting & Analytics',
+    description:
+      'Custom dashboards, marketing performance reporting and data-driven insights to support campaign decisions.',
+  },
+  {
+    icon: Database,
+    title: 'Data Migration & Integration',
+    description: 'Contact imports, exports, data mapping and CRM data management.',
   },
 ];
 
@@ -197,23 +208,29 @@ export const HubSpotAutomation: React.FC = () => {
             id="hubspot-heading"
             className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
           >
-            Turn marketing ideas into measurable results with{' '}
+            Building connected marketing systems{' '}
             <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
-              HubSpot.
+              with HubSpot.
             </span>
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            From CRM setup and custom email templates to automated workflows, forms, landing pages
-            and reporting, I build connected marketing solutions that help teams manage and
-            streamline their campaigns.
-          </p>
+          <div className="space-y-2.5 text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+            <p>
+              I help businesses get more from HubSpot by developing custom marketing experiences,
+              configuring CRM solutions and implementing automated workflows.
+            </p>
+            <p>
+              From HubL-powered email templates and custom landing pages to lead nurturing, data
+              management and reporting, I connect the different parts of HubSpot into practical
+              marketing solutions.
+            </p>
+          </div>
         </div>
 
         {/* Main 2-Column Showcase */}
-        <div ref={contentRef} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
-          {/* Left Column: 6 Core Capabilities (1-column vertical list) */}
-          <div className="lg:col-span-4 lg:self-center">
-            <div className="grid grid-cols-1 gap-5">
+        <div ref={contentRef} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+          {/* Left Column: 7 Core Capabilities (1-column vertical list) */}
+          <div className="lg:col-span-5 lg:self-center">
+            <div className="grid grid-cols-1 gap-4">
               {coreFeatures.map((feature) => {
                 const Icon = feature.icon;
                 return (
@@ -236,7 +253,7 @@ export const HubSpotAutomation: React.FC = () => {
           </div>
 
           {/* Right Column: HubSpot Dashboard + HubL / Form / Workflow Cards */}
-          <div className="lg:col-span-8 relative">
+          <div className="lg:col-span-7 relative">
             {/* HubSpot Logo Positioned Directly Above Dashboard */}
             <div className="flex justify-center mb-3 relative z-10">
               <img

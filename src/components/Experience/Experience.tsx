@@ -68,17 +68,28 @@ export const Experience: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div ref={headerRef} className="max-w-3xl mb-12 sm:mb-14 lg:mb-16">
-          <SectionBadge label="/ 06 — EXPERIENCE" className="mb-4" />
+        <div ref={headerRef} className="mb-12 sm:mb-14 lg:mb-16">
+          <SectionBadge label="/ 06 — PROFESSIONAL EXPERIENCE" className="mb-4" />
           <h2
             id="experience-heading"
             className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
           >
-            Experience
+            Experience built across software,{' '}
+            <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)] box-decoration-clone">
+              email engineering and marketing technology.
+            </span>
           </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            6+ years across HubSpot Marketing Hub, marketing automation and email engineering.
-          </p>
+          <div className="space-y-2.5 text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+            <p>
+              Over the years, I&apos;ve worked with international teams, marketing agencies and
+              technology-driven businesses, delivering email development, marketing automation and
+              web solutions across different industries.
+            </p>
+            <p>
+              My experience combines hands-on engineering, platform implementation, campaign
+              production and technical problem-solving.
+            </p>
+          </div>
         </div>
 
         {/* Minimal Editorial Role List with Smooth Hover Effects */}

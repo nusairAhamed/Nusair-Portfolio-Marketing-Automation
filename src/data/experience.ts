@@ -5,8 +5,8 @@ export const careerExperiences: CareerItem[] = [
     id: 'exp-1',
     role: 'Senior EDM Engineer',
     company: 'Maytech Technologies',
-    dates: '08/2025 – Present',
-    location: 'Srilanka - Australia',
+    dates: 'Aug 2025 – Present',
+    location: 'Sri Lanka – Australia',
     isCurrent: true,
     description: 'Specializing in HubSpot Marketing Hub, automated nurture workflows, responsive email campaigns, and multi-platform ESP deployments.',
     responsibilities: [
@@ -23,8 +23,8 @@ export const careerExperiences: CareerItem[] = [
     id: 'exp-2',
     role: 'Senior Software Engineer',
     company: 'SwivelTech',
-    dates: '12/2021 – 07/2025',
-    location: 'Srilanka - Australia',
+    dates: 'Dec 2021 – Jul 2025',
+    location: 'Sri Lanka – Australia',
     description: 'Frontend engineering, web application development, and technical delivery.',
     responsibilities: [
       'Frontend engineering and responsive web interfaces',
@@ -36,7 +36,7 @@ export const careerExperiences: CareerItem[] = [
     id: 'exp-3',
     role: 'Programme Coordinator / Assistant Lecturer – IT',
     company: 'ESOFT Metro Campus',
-    dates: '11/2018 – 08/2021',
+    dates: 'Nov 2018 – Aug 2021',
     location: 'Sri Lanka',
     description: 'Academic program coordination, IT curriculum delivery, student evaluation, and academic management.',
     responsibilities: [
@@ -48,9 +48,9 @@ export const careerExperiences: CareerItem[] = [
   },
   {
     id: 'exp-4',
-    role: 'Wordpress Developer &\nMarketing Automation Specialist (Hubspot)',
+    role: 'WordPress Developer &\nMarketing Automation Specialist (HubSpot)',
     company: 'Freelance',
-    dates: '02/2016 – 08/2021',
+    dates: 'Feb 2016 – Aug 2021',
     description: 'Custom WordPress theme development, responsive interfaces, and client website delivery.',
     responsibilities: [
       'Developed and maintained WordPress websites based on client requirements',

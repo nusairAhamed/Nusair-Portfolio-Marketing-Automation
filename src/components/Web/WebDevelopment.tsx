@@ -66,24 +66,34 @@ const stackIcons = [
   },
 ];
 
-const stackChecklist = [
-  'HTML / CSS',
-  'Bootstrap',
-  'Tailwind CSS',
-  'JavaScript',
-  'PHP / WordPress',
+const landingCardsItems = [
+  {
+    icon: Code2,
+    title: 'Figma to HTML Development',
+    description:
+      'Converting design concepts into responsive, production-ready web pages using modern frontend technologies.',
+  },
+  {
+    icon: Layout,
+    title: 'Responsive Landing Pages',
+    description:
+      'Developing campaign landing pages and custom interfaces using HTML, CSS, Bootstrap, Tailwind CSS and JavaScript.',
+  },
 ];
 
-const landingFeatures = [
-  'Figma to HTML implementation',
-  'Responsive (Bootstrap / Tailwind CSS)',
-  'Interactive UI with JavaScript',
-];
-
-const wordpressFeatures = [
-  'Custom theme development\n(ACF / SCF)',
-  'Elementor & WPBakery',
-  'Website maintenance & troubleshooting',
+const wordpressCardsItems = [
+  {
+    icon: SiWordpress,
+    title: 'Custom WordPress Development',
+    description:
+      'Building and customising WordPress themes, integrating custom fields and creating flexible content management experiences.',
+  },
+  {
+    icon: Wrench,
+    title: 'Website Maintenance & Troubleshooting',
+    description:
+      'Improving existing websites through bug fixes, performance improvements, technical maintenance and ongoing support.',
+  },
 ];
 
 const webCapabilities = [
@@ -158,202 +168,185 @@ export const WebDevelopment: React.FC = () => {
       className="py-[100px] bg-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Standardized Full-Width Section Header */}
-        <div ref={headerRef} className="mb-12 sm:mb-14 lg:mb-16">
-          <SectionBadge label="/ 05 — WEB DEVELOPMENT & WORDPRESS" className="mb-4" />
-          <h2
-            id="web-dev-heading"
-            className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
-          >
-            Beyond email and CRM — full{' '}
-            <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
-              digital experiences.
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            I also build standalone landing pages and WordPress websites, from custom theme
-            development to ongoing maintenance and troubleshooting.
-          </p>
-        </div>
-
-        <div ref={contentRef}>
-          {/* Top Stack Pills Strip */}
-          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-8 sm:mb-10">
-            {stackChecklist.map((item) => (
-              <div
-                key={item}
-                className="inline-flex items-center gap-2.5 px-4 py-2 rounded-2xl bg-[#FBFBFB] border border-slate-200/80 shadow-2xs"
-              >
-                <span className="w-5 h-5 rounded-md bg-[#C6F135]/40 border border-[#C6F135]/75 flex items-center justify-center shrink-0">
-                  <Check className="w-3 h-3 text-[#0F172A]" strokeWidth={2.75} />
-                </span>
-                <span className="text-xs sm:text-sm font-semibold text-slate-800">{item}</span>
-              </div>
-            ))}
+        {/* Row 1: 2-Column Hero Area — Heading, Copy & Stack Pills (Left) + Mockup with Floating Icons (Right) */}
+        <div
+          ref={headerRef}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12 sm:mb-14 lg:mb-16"
+        >
+          {/* Left Column: Heading, Copy & Stack Pills */}
+          <div className="lg:col-span-6">
+            <SectionBadge label="/ 05 — WEB DEVELOPMENT & WORDPRESS" className="mb-4" />
+            <h2
+              id="web-dev-heading"
+              className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
+            >
+              Creating practical,{' '}
+              <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)] box-decoration-clone">
+                responsive web experiences.
+              </span>
+            </h2>
+            <div className="space-y-2.5 text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
+              <p>
+                Alongside email engineering and marketing automation, I develop responsive websites,
+                campaign landing pages and customised WordPress solutions.
+              </p>
+              <p>
+                From translating Figma designs into functional interfaces to developing custom
+                WordPress themes and maintaining existing websites, I focus on building clean,
+                maintainable and user-friendly digital experiences.
+              </p>
+            </div>
           </div>
 
-          {/* Main 2-Column Showcase: Mockup with Floating Icons (Left) + Stacked Feature Cards (Right) */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center mb-10 sm:mb-12">
-            {/* Column 1: Multi-Device Mockup + SVG Lime Blobs + Floating Tech Icons */}
-            <div className="lg:col-span-6 relative py-6 sm:py-8">
-              {/* Organic Brand Lime SVG Backdrop Shapes */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 1000 580"
-                fill="none"
-                preserveAspectRatio="none"
-                className="pointer-events-none absolute -top-4 -bottom-4 -left-3 -right-3 sm:-top-6 sm:-bottom-6 sm:-left-6 sm:-right-6 w-[calc(100%+1.5rem)] sm:w-[calc(100%+3rem)] h-[calc(100%+2rem)] sm:h-[calc(100%+3rem)] z-0"
-              >
-                <defs>
-                  <linearGradient id="web-blob-a" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#C6F135" stopOpacity="0.44" />
-                    <stop offset="100%" stopColor="#ECFCCB" stopOpacity="0.32" />
-                  </linearGradient>
-                  <linearGradient id="web-blob-b" x1="100%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="#C6F135" stopOpacity="0.38" />
-                    <stop offset="100%" stopColor="#D9F99D" stopOpacity="0.24" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M95,92 C35,148 14,258 46,356 C78,452 172,530 296,548 C432,568 588,530 742,520 C888,510 982,424 988,308 C994,186 936,52 820,26 C698,-2 590,64 468,54 C338,44 212,4 134,54 C114,66 104,78 95,92 Z"
-                  fill="url(#web-blob-a)"
-                />
-                <path
-                  d="M664,44 C746,6 878,-4 940,56 C1002,118 1000,268 952,368 C906,466 802,516 704,484 C612,454 576,330 582,222 C588,128 606,72 664,44 Z"
-                  fill="url(#web-blob-b)"
-                />
-              </svg>
+          {/* Right Column: Multi-Device Mockup + SVG Lime Blobs + Floating Tech Icons */}
+          <div className="lg:col-span-6 relative py-6 sm:py-8">
+            {/* Organic Brand Lime SVG Backdrop Shapes */}
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1000 580"
+              fill="none"
+              preserveAspectRatio="none"
+              className="pointer-events-none absolute -top-4 -bottom-4 -left-3 -right-3 sm:-top-6 sm:-bottom-6 sm:-left-6 sm:-right-6 w-[calc(100%+1.5rem)] sm:w-[calc(100%+3rem)] h-[calc(100%+2rem)] sm:h-[calc(100%+3rem)] z-0"
+            >
+              <defs>
+                <linearGradient id="web-blob-a" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#C6F135" stopOpacity="0.44" />
+                  <stop offset="100%" stopColor="#ECFCCB" stopOpacity="0.32" />
+                </linearGradient>
+                <linearGradient id="web-blob-b" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#C6F135" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#D9F99D" stopOpacity="0.24" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M95,92 C35,148 14,258 46,356 C78,452 172,530 296,548 C432,568 588,530 742,520 C888,510 982,424 988,308 C994,186 936,52 820,26 C698,-2 590,64 468,54 C338,44 212,4 134,54 C114,66 104,78 95,92 Z"
+                fill="url(#web-blob-a)"
+              />
+              <path
+                d="M664,44 C746,6 878,-4 940,56 C1002,118 1000,268 952,368 C906,466 802,516 704,484 C612,454 576,330 582,222 C588,128 606,72 664,44 Z"
+                fill="url(#web-blob-b)"
+              />
+            </svg>
 
-              <div className="relative z-10 px-2 sm:px-8 py-4">
-                {/* Floating Tech Stack Badges around Mockup */}
-                {stackIcons.map((item, idx) => {
-                  const BrandIcon = item.icon;
-                  return (
+            <div className="relative z-10 px-2 sm:px-8 py-4">
+              {/* Floating Tech Stack Badges around Mockup */}
+              {stackIcons.map((item, idx) => {
+                const BrandIcon = item.icon;
+                return (
+                  <div
+                    key={item.name}
+                    title={item.name}
+                    style={{
+                      animationDelay: `${idx * 0.55}s`,
+                      animationDuration: `${4.0 + (idx % 3) * 0.65}s`,
+                    }}
+                    className={`hidden sm:block absolute ${item.pos} z-20 animate-float-bob will-change-transform`}
+                  >
                     <div
-                      key={item.name}
-                      title={item.name}
-                      style={{
-                        animationDelay: `${idx * 0.55}s`,
-                        animationDuration: `${4.0 + (idx % 3) * 0.65}s`,
-                      }}
-                      className={`hidden sm:block absolute ${item.pos} z-20 animate-float-bob will-change-transform`}
+                      className={`relative overflow-hidden w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-[0_14px_32px_rgba(15,23,42,0.14)] flex items-center justify-center transition-transform duration-300 hover:scale-110 ${item.rot}`}
                     >
-                      <div
-                        className={`relative overflow-hidden w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-white/95 backdrop-blur-xs border border-slate-200/90 shadow-[0_14px_32px_rgba(15,23,42,0.14)] flex items-center justify-center transition-transform duration-300 hover:scale-110 ${item.rot}`}
-                      >
-                        {/* Glossy Diagonal Glare Streak */}
-                        <span
-                          aria-hidden="true"
-                          style={{ animationDelay: `${idx * 0.65}s` }}
-                          className="pointer-events-none absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-white/90 to-[#C6F135]/25 animate-icon-glare"
-                        />
-                        <BrandIcon
-                          className={`relative z-10 w-6 h-6 md:w-7 md:h-7 ${item.color}`}
-                          aria-label={item.name}
-                        />
+                      {/* Glossy Diagonal Glare Streak */}
+                      <span
+                        aria-hidden="true"
+                        style={{ animationDelay: `${idx * 0.65}s` }}
+                        className="pointer-events-none absolute inset-y-0 w-6 bg-gradient-to-r from-transparent via-white/90 to-[#C6F135]/25 animate-icon-glare"
+                      />
+                      <BrandIcon
+                        className={`relative z-10 w-6 h-6 md:w-7 md:h-7 ${item.color}`}
+                        aria-label={item.name}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Multi-Device Mockup */}
+              <img
+                src="/assets/web/noonpress-mockup.png"
+                alt="Responsive web and WordPress showcase displayed across desktop and mobile devices"
+                width={1024}
+                height={512}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-auto object-contain block drop-shadow-[0_24px_45px_rgba(15,23,42,0.15)]"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Row 2: Two Side-by-Side Feature Cards + Bottom Capabilities Bar */}
+        <div ref={contentRef}>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10 sm:mb-12">
+            {/* Card 1: Figma to HTML & Responsive Landing Pages */}
+            <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+              <div className="flex-1 min-w-0 w-full space-y-4">
+                {landingCardsItems.map((item) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0 mt-0.5">
+                        <ItemIcon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          {item.description}
+                        </p>
                       </div>
                     </div>
                   );
                 })}
+              </div>
 
-                {/* Multi-Device Mockup */}
+              <div className="w-full sm:w-[34%] shrink-0">
                 <img
-                  src="/assets/web/noonpress-mockup.png"
-                  alt="Responsive web and WordPress showcase displayed across desktop and mobile devices"
-                  width={1024}
-                  height={512}
+                  src="/assets/web/landing-cards.png"
+                  alt="Standalone landing page designs showcasing Eventify, MedCare Clinic, and CeylonBake"
+                  width={583}
+                  height={652}
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-auto object-contain block drop-shadow-[0_24px_45px_rgba(15,23,42,0.15)]"
+                  className="w-full h-auto object-contain block drop-shadow-[0_14px_28px_rgba(15,23,42,0.12)]"
                 />
               </div>
             </div>
 
-            {/* Column 2: Stacked Standalone Landing Pages & WordPress Development Cards */}
-            <div className="lg:col-span-6 space-y-5">
-              {/* Card 1: Standalone Landing Pages */}
-              <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
-                <div className="flex-1 min-w-0 w-full">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0">
-                      <Layout className="w-4 h-4" aria-hidden="true" />
+            {/* Card 2: Custom WordPress Development & Website Maintenance */}
+            <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+              <div className="flex-1 min-w-0 w-full space-y-4">
+                {wordpressCardsItems.map((item) => {
+                  const ItemIcon = item.icon;
+                  return (
+                    <div key={item.title} className="flex items-start gap-3">
+                      <div className="w-9 h-9 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0 mt-0.5">
+                        <ItemIcon className="w-4 h-4" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="text-sm sm:text-base font-bold text-slate-900 tracking-tight mb-0.5">
+                          {item.title}
+                        </h3>
+                        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed">
+                          {item.description}
+                        </p>
+                      </div>
                     </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-                      Standalone Landing Pages
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
-                    Custom, responsive and high-converting landing pages for marketing campaigns.
-                  </p>
-                  <ul className="space-y-1.5">
-                    {landingFeatures.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-slate-700"
-                      >
-                        <span className="w-4 h-4 mt-0.5 rounded-full bg-[#C6F135] flex items-center justify-center shrink-0">
-                          <Check className="w-2.5 h-2.5 text-[#0F172A]" strokeWidth={3} />
-                        </span>
-                        <span className="whitespace-pre-line">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="w-full sm:w-[34%] shrink-0">
-                  <img
-                    src="/assets/web/landing-cards.png"
-                    alt="Standalone landing page designs showcasing Eventify, MedCare Clinic, and CeylonBake"
-                    width={583}
-                    height={652}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-auto object-contain block drop-shadow-[0_14px_28px_rgba(15,23,42,0.12)]"
-                  />
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Card 2: WordPress Development */}
-              <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-5 sm:p-6 flex flex-col sm:flex-row items-center gap-4 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
-                <div className="flex-1 min-w-0 w-full">
-                  <div className="flex items-center gap-2.5 mb-2">
-                    <div className="w-9 h-9 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0">
-                      <SiWordpress className="w-4 h-4" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight">
-                      WordPress Development
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed mb-3.5">
-                    Build, customize and maintain WordPress websites tailored to client needs.
-                  </p>
-                  <ul className="space-y-1.5">
-                    {wordpressFeatures.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2 text-xs sm:text-[13px] font-medium text-slate-700"
-                      >
-                        <span className="w-4 h-4 mt-0.5 rounded-full bg-[#C6F135] flex items-center justify-center shrink-0">
-                          <Check className="w-2.5 h-2.5 text-[#0F172A]" strokeWidth={3} />
-                        </span>
-                        <span className="whitespace-pre-line">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* WordPress ACF Field Group Preview */}
-                <div className="w-full sm:w-[36%] shrink-0 rounded-2xl overflow-hidden border border-slate-200/80 shadow-[0_14px_28px_rgba(15,23,42,0.1)]">
-                  <img
-                    src="/assets/web/acf-fields.jpg"
-                    alt="WordPress Advanced Custom Fields (ACF) Field Groups interface showing Homepage Content and Hero Image settings"
-                    width={800}
-                    height={727}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-auto object-cover block"
-                  />
-                </div>
+              {/* WordPress ACF Field Group Preview */}
+              <div className="w-full sm:w-[36%] shrink-0 rounded-2xl overflow-hidden border border-slate-200/80 shadow-[0_14px_28px_rgba(15,23,42,0.1)]">
+                <img
+                  src="/assets/web/acf-fields.jpg"
+                  alt="WordPress Advanced Custom Fields (ACF) Field Groups interface showing Homepage Content and Hero Image settings"
+                  width={800}
+                  height={727}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-auto object-cover block"
+                />
               </div>
             </div>
           </div>

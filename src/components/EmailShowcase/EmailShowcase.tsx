@@ -22,32 +22,38 @@ const showcaseCapabilities = [
   {
     icon: Code2,
     title: 'Custom HTML Email Development',
-    description: 'Hand-coded, lightweight HTML built for reliable email rendering.',
+    description:
+      'Hand-coded email templates built with email-safe HTML and CSS, focusing on performance, maintainability and consistent rendering.',
   },
   {
     icon: Layers,
-    title: 'Responsive Email Design',
-    description: 'Flexible layouts optimised for mobile, tablet and desktop.',
+    title: 'Responsive Email Development',
+    description:
+      'Mobile-first email layouts that adapt to different screen sizes, devices and email clients.',
   },
   {
     icon: Sun,
-    title: 'Dark & Light Mode Support',
-    description: 'Email designs adapted for both colour schemes.',
+    title: 'Dark & Light Mode Optimisation',
+    description:
+      'Email styling designed to maintain visual consistency across light and dark viewing environments.',
   },
   {
     icon: Monitor,
-    title: 'Outlook Desktop Optimisation',
-    description: 'Built to look great in Outlook desktop.',
+    title: 'Outlook Compatibility',
+    description:
+      'Specialised development techniques and fallbacks to address Outlook rendering limitations and desktop-specific behaviour.',
   },
   {
     icon: MousePointerClick,
     title: 'Interactive Email Experiences',
-    description: 'Sliders, hotspots and interactive modules with graceful fallbacks.',
+    description:
+      'Advanced email interactions, including AMP for Email, interactive modules, hotspots and progressive enhancement with graceful fallbacks.',
   },
   {
     icon: CheckCircle2,
-    title: 'Cross-Client Testing & QA',
-    description: 'Tested across Outlook, Gmail, Apple Mail and other major clients.',
+    title: 'Email Testing & Quality Assurance',
+    description:
+      'Cross-client testing, rendering validation and troubleshooting using tools such as Litmus and Email on Acid.',
   },
 ];
 
@@ -175,29 +181,31 @@ export const EmailShowcase: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standardized Full-Width Section Header */}
         <div ref={headerRef} className="mb-12 sm:mb-14 lg:mb-16">
-          <SectionBadge label="/ 02 — INTERACTIVE EMAIL SHOWCASE" className="mb-4" />
+          <SectionBadge label="/ 02 — EMAIL DEVELOPMENT" className="mb-4" />
           <h2
             id="email-showcase-heading"
             className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
           >
-            Email experiences{' '}
+            Building email experiences that work{' '}
             <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
-              beyond static campaigns.
+              beyond the design file.
             </span>
           </h2>
           <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed">
-            From hand-coded HTML templates to responsive and interactive campaigns, I build email
-            experiences designed to look and work consistently across major email clients.
+            I transform Figma designs and marketing concepts into responsive, production-ready HTML
+            email campaigns. With a strong understanding of email client limitations, rendering
+            inconsistencies and platform-specific requirements, I build emails that maintain their
+            intended design and functionality across different environments.
           </p>
         </div>
 
         {/* Main 2-Column Layout */}
         <div
           ref={contentRef}
-          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center"
         >
           {/* Left Column: 1-Col Capabilities + CTA */}
-          <div className="lg:col-span-4 lg:self-center">
+          <div className="lg:col-span-5 lg:self-center">
             <div className="grid grid-cols-1 gap-4 sm:gap-5">
               {showcaseCapabilities.map((item) => {
                 const Icon = item.icon;
@@ -233,7 +241,7 @@ export const EmailShowcase: React.FC = () => {
           </div>
 
           {/* Right Column: Smooth Interactive GIF Slider */}
-          <div className="lg:col-span-8">
+          <div className="lg:col-span-7">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}

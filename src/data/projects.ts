@@ -288,10 +288,10 @@ export const clientProjects: ClientProject[] = [
   {
     id: 'mitsubishi',
     number: '04',
-    client: 'Mitsubishi Motors',
-    title: 'Mitsubishi Motors',
+    client: 'Mitsubishi Australia & New Zealand',
+    title: 'Mitsubishi Australia & New Zealand',
     description:
-      'Developed responsive HTML email campaigns and modular EDM templates for Mitsubishi Motors, supporting vehicle launches, retail finance offers, and customer lifecycle communications.',
+      'Developed responsive HTML email campaigns and modular EDM templates for Mitsubishi Australia & New Zealand, supporting vehicle launches, retail finance offers, and customer lifecycle communications.',
     metrics: [
       {
         value: '30+',
@@ -316,7 +316,7 @@ export const clientProjects: ClientProject[] = [
       {
         id: 'mitsubishi-01',
         number: '01',
-        client: 'Mitsubishi Motors',
+        client: 'Mitsubishi Australia & New Zealand',
         title: 'Vehicle Launch EDM',
         descriptor: 'Responsive launch showcase template with model highlights.',
         tag: 'Launch Campaign',
@@ -327,7 +327,7 @@ export const clientProjects: ClientProject[] = [
       {
         id: 'mitsubishi-02',
         number: '02',
-        client: 'Mitsubishi Motors',
+        client: 'Mitsubishi Australia & New Zealand',
         title: 'Retail Finance Promotion',
         descriptor: 'Modular offer hierarchy with dealership CTA blocks.',
         tag: 'Retail Offer',
@@ -338,7 +338,7 @@ export const clientProjects: ClientProject[] = [
       {
         id: 'mitsubishi-03',
         number: '03',
-        client: 'Mitsubishi Motors',
+        client: 'Mitsubishi Australia & New Zealand',
         title: 'Owner Lifecycle eNews',
         descriptor: 'Service reminders and loyalty newsletter architecture.',
         tag: 'Lifecycle EDM',
@@ -349,7 +349,7 @@ export const clientProjects: ClientProject[] = [
       {
         id: 'mitsubishi-04',
         number: '04',
-        client: 'Mitsubishi Motors',
+        client: 'Mitsubishi Australia & New Zealand',
         title: 'Fleet & Commercial Campaign',
         descriptor: 'B2B vehicle showcase with cross-client tested layout.',
         tag: 'B2B Campaign',
