@@ -159,7 +159,7 @@ export const EmailShowcase: React.FC = () => {
           <SectionBadge label="/ 02 — EMAIL DEVELOPMENT" className="mb-4" />
           <h2
             id="email-showcase-heading"
-            className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
+            className="text-2xl sm:text-3xl lg:text-[clamp(1.75rem,2.5vw,2.65rem)] font-bold tracking-tight text-slate-900 leading-[1.15] mb-4"
           >
             Building email experiences that work{' '}
             <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">

@@ -17,17 +17,61 @@ const navItems = [
 
 export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isNavVisible, setIsNavVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const navRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
+  const isNavInteractingRef = useRef(false);
+  const isMobileMenuOpenRef = useRef(false);
+  const isNavVisibleRef = useRef(true);
+  const idleTimerRef = useRef<number | undefined>(undefined);
 
-  // Performant scroll progress tracking across the entire website using requestAnimationFrame
+  const clearIdleTimer = () => {
+    if (idleTimerRef.current !== undefined) {
+      window.clearTimeout(idleTimerRef.current);
+      idleTimerRef.current = undefined;
+    }
+  };
+
+  const setVisible = (visible: boolean) => {
+    if (isNavVisibleRef.current !== visible) {
+      isNavVisibleRef.current = visible;
+      setIsNavVisible(visible);
+    }
+  };
+
+  const scheduleIdleHide = () => {
+    clearIdleTimer();
+    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+    if (scrollTop <= 40 || isMobileMenuOpenRef.current || isNavInteractingRef.current) {
+      return;
+    }
+    idleTimerRef.current = window.setTimeout(() => {
+      const currentTop = window.scrollY || document.documentElement.scrollTop || 0;
+      if (currentTop > 40 && !isMobileMenuOpenRef.current && !isNavInteractingRef.current) {
+        setVisible(false);
+      }
+    }, 2800);
+  };
+
+  useEffect(() => {
+    isMobileMenuOpenRef.current = isMobileMenuOpen;
+    if (isMobileMenuOpen) {
+      clearIdleTimer();
+      setVisible(true);
+    } else {
+      scheduleIdleHide();
+    }
+  }, [isMobileMenuOpen]);
+
+  // Performant scroll progress tracking + smart scroll/idle auto-hide
   useEffect(() => {
     let rafId: number;
     let lastScrolled = false;
     let lastActive = '';
+    let lastScrollY = window.scrollY || document.documentElement.scrollTop || 0;
 
     const updateScrollProgress = () => {
       const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
@@ -46,6 +90,24 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
         lastScrolled = scrolled;
         setIsScrolled(scrolled);
       }
+
+      // Smart direction-aware visibility + idle hide
+      const delta = scrollTop - lastScrollY;
+      if (isMobileMenuOpenRef.current || scrollTop <= 40) {
+        setVisible(true);
+        clearIdleTimer();
+      } else if (delta > 6 && scrollTop > 80) {
+        if (!isNavInteractingRef.current) {
+          setVisible(false);
+          clearIdleTimer();
+        }
+      } else if (delta < -6) {
+        setVisible(true);
+        scheduleIdleHide();
+      } else if (isNavVisibleRef.current) {
+        scheduleIdleHide();
+      }
+      lastScrollY = scrollTop;
 
       // Scrollspy: detect active section
       let currentActive = '';
@@ -80,16 +142,36 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
       rafId = requestAnimationFrame(updateScrollProgress);
     };
 
+    const onPointerMove = (e: MouseEvent) => {
+      if (e.clientY <= 44 && !isNavVisibleRef.current) {
+        setVisible(true);
+        scheduleIdleHide();
+      }
+    };
+
+    const onInteract = () => {
+      if (isNavVisibleRef.current) {
+        scheduleIdleHide();
+      }
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll, { passive: true });
+    window.addEventListener('mousemove', onPointerMove, { passive: true });
+    window.addEventListener('keydown', onInteract, { passive: true });
+    window.addEventListener('touchstart', onInteract, { passive: true });
 
     // Initial calculation
     updateScrollProgress();
 
     return () => {
       cancelAnimationFrame(rafId);
+      clearIdleTimer();
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('mousemove', onPointerMove);
+      window.removeEventListener('keydown', onInteract);
+      window.removeEventListener('touchstart', onInteract);
     };
   }, []);
 
@@ -138,10 +220,35 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-1 sm:pt-1.5 transition-all duration-300 pointer-events-none">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-3 sm:pt-4 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] pointer-events-none ${
+          isNavVisible ? 'translate-y-0 opacity-100' : '-translate-y-[130%] opacity-0'
+        }`}
+      >
         <nav
           ref={navRef}
-          className={`pointer-events-auto relative overflow-hidden flex items-center justify-between gap-4 transition-all duration-300 rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 ${
+          onMouseEnter={() => {
+            isNavInteractingRef.current = true;
+            clearIdleTimer();
+          }}
+          onMouseLeave={() => {
+            isNavInteractingRef.current = false;
+            scheduleIdleHide();
+          }}
+          onFocus={() => {
+            isNavInteractingRef.current = true;
+            clearIdleTimer();
+            setVisible(true);
+          }}
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+              isNavInteractingRef.current = false;
+              scheduleIdleHide();
+            }
+          }}
+          className={`relative overflow-hidden flex items-center justify-between gap-4 transition-all duration-300 rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 ${
+            isNavVisible ? 'pointer-events-auto' : 'pointer-events-none'
+          } ${
             isScrolled
               ? 'w-full max-w-6xl glass-nav shadow-[0_10px_32px_rgba(15,23,42,0.12)] py-2 sm:py-2.5 scale-[0.985]'
               : 'w-full max-w-6xl bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm'

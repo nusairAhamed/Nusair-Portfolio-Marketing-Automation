@@ -215,7 +215,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
         <SectionBadge label="/ 03 — SELECTED WORK" className="mb-4" />
         <h2
           id="selected-work-heading"
-          className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
+          className="text-2xl sm:text-3xl lg:text-[clamp(1.75rem,2.5vw,2.65rem)] font-bold tracking-tight text-slate-900 leading-[1.15] mb-4"
         >
           Real projects. Real impact.
         </h2>
