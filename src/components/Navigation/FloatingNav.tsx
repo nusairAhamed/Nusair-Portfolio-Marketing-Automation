@@ -138,7 +138,7 @@ export const FloatingNav: React.FC<FloatingNavProps> = ({ onContactClick }) => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-3 sm:pt-6 transition-all duration-300 pointer-events-none">
+      <header className="fixed top-0 left-0 right-0 z-50 flex justify-center px-3 sm:px-6 pt-1 sm:pt-1.5 transition-all duration-300 pointer-events-none">
         <nav
           ref={navRef}
           className={`pointer-events-auto relative overflow-hidden flex items-center justify-between gap-4 transition-all duration-300 rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 ${

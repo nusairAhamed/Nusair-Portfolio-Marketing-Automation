@@ -64,7 +64,7 @@ export const Experience: React.FC = () => {
       ref={containerRef}
       id="experience"
       aria-labelledby="experience-heading"
-      className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/70 relative overflow-hidden"
+      className="py-[100px] bg-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

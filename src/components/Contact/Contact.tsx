@@ -126,7 +126,7 @@ export const Contact: React.FC = () => {
       ref={containerRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="py-[100px] bg-white border-t border-slate-200/60 relative overflow-hidden"
+      className="py-[100px] bg-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">

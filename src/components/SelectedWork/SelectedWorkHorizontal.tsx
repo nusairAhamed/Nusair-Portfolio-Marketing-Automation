@@ -74,31 +74,31 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
   switch (id) {
     case 'nissan':
       return (
-        <div className="h-16 sm:h-[72px] flex items-center">
+        <div className="h-11 sm:h-12 flex items-center">
           <img
             src="/assets/clients/nissan.png"
             alt="Nissan logo"
             loading="lazy"
             decoding="async"
-            className="h-16 sm:h-[72px] w-auto object-contain scale-[1.2] origin-left"
+            className="h-11 sm:h-12 w-auto object-contain scale-[1.18] origin-left"
           />
         </div>
       );
     case 'officeworks':
       return (
-        <div className="h-16 sm:h-[72px] flex items-center">
+        <div className="h-11 sm:h-12 flex items-center">
           <img
             src="/assets/clients/officeworks.png"
             alt="Officeworks logo"
             loading="lazy"
             decoding="async"
-            className="h-7 sm:h-8 w-auto max-w-[165px] object-contain object-left"
+            className="h-6 sm:h-7 w-auto max-w-[155px] object-contain object-left"
           />
         </div>
       );
     case 'kfc':
       return (
-        <div className="h-16 w-16 sm:h-[72px] sm:w-[72px] rounded-2xl bg-white shadow-sm flex items-center justify-center p-1 shrink-0 border border-white/80">
+        <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-xl bg-white shadow-sm flex items-center justify-center p-1 shrink-0 border border-white/80">
           <img
             src="/assets/clients/kfc.png"
             alt="KFC logo"
@@ -111,13 +111,13 @@ const ClientLogoMark: React.FC<{ id: string }> = ({ id }) => {
     case 'mitsubishi':
     default:
       return (
-        <div className="h-16 sm:h-[72px] flex items-center">
+        <div className="h-11 sm:h-12 flex items-center">
           <img
             src="/assets/clients/mitsubishi.png"
             alt="Mitsubishi logo"
             loading="lazy"
             decoding="async"
-            className="h-16 sm:h-[72px] w-auto object-contain scale-[1.16] origin-left"
+            className="h-11 sm:h-12 w-auto object-contain scale-[1.14] origin-left"
           />
         </div>
       );
@@ -182,7 +182,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
     <section
       id="selected-work"
       aria-labelledby="selected-work-heading"
-      className="py-[100px] bg-white border-t border-slate-200/60 relative overflow-x-clip"
+      className="py-[100px] bg-white relative overflow-x-clip"
     >
       {/* Section Heading */}
       <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-14 lg:mb-16">
@@ -222,7 +222,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
                     ? `0 0 0 2px #FFFFFF, 0 0 0 4px ${btnTheme.ringColor}, ${btnTheme.shadow}`
                     : '0 6px 18px -6px rgba(15, 23, 42, 0.22)',
                 }}
-                className={`group relative overflow-hidden flex flex-col justify-between gap-3 px-4 sm:px-5 py-4 rounded-2xl sm:rounded-[20px] text-left transition-all duration-200 cursor-pointer ${
+                className={`group relative overflow-hidden flex flex-col justify-between gap-2 px-4 sm:px-5 py-3 sm:py-3.5 rounded-2xl sm:rounded-[20px] text-left transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'scale-[1.01]'
                     : 'opacity-95 hover:opacity-100 hover:-translate-y-0.5'
@@ -237,17 +237,17 @@ export const SelectedWorkHorizontal: React.FC = () => {
                 {isActive && (
                   <span
                     style={{ color: btnTheme.ringColor }}
-                    className="absolute top-3.5 right-3.5 z-10 w-6 h-6 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs"
+                    className="absolute top-3 right-3 z-10 w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0 shadow-xs"
                   >
-                    <Check className="w-3.5 h-3.5" strokeWidth={3} />
+                    <Check className="w-3 h-3" strokeWidth={3} />
                   </span>
                 )}
 
-                <div className="relative z-10 min-w-0 w-full flex flex-col items-start gap-2">
+                <div className="relative z-10 min-w-0 w-full flex flex-col items-start gap-1.5">
                   <div className="text-[13px] sm:text-sm font-bold text-white leading-snug">
                     {project.client}
                   </div>
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/20 backdrop-blur-xs border border-white/15 text-[11px] font-medium text-white/95">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-black/20 backdrop-blur-xs border border-white/15 text-[11px] font-medium text-white/95">
                     <Mail className="w-3 h-3 text-white/90 shrink-0" />
                     <span>{getBuildCountLabel(project)}</span>
                   </span>

@@ -18,7 +18,7 @@ export const App: React.FC = () => {
   useLenis();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FBFBFB] text-[#0F172A] selection:bg-[#C6F135] selection:text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-white text-[#0F172A] selection:bg-[#C6F135] selection:text-[#0F172A]">
       {/* Minimal Floating Navigation */}
       <FloatingNav />
 

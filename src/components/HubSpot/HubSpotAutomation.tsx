@@ -184,7 +184,7 @@ export const HubSpotAutomation: React.FC = () => {
       ref={sectionRef}
       id="hubspot-automation"
       aria-labelledby="hubspot-heading"
-      className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/60 relative overflow-hidden"
+      className="py-[100px] bg-white relative overflow-hidden"
     >
       {/* Subtle Ambient Lime Backdrop Glow */}
       <div className="absolute top-24 right-0 w-[34rem] h-[34rem] bg-[#C6F135]/12 rounded-full blur-3xl pointer-events-none -z-10" />

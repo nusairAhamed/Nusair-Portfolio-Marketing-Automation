@@ -170,7 +170,7 @@ export const EmailShowcase: React.FC = () => {
       ref={sectionRef}
       id="email-showcase"
       aria-labelledby="email-showcase-heading"
-      className="py-[100px] bg-[#FBFBFB] border-t border-slate-200/60 relative overflow-hidden"
+      className="py-[100px] bg-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Standardized Full-Width Section Header */}
