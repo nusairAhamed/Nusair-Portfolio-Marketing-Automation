@@ -165,6 +165,37 @@
   animation: icon-glare 4.8s ease-in-out infinite;
 }
 
+/* Subtle hero element settle (LCP-safe GPU transform + opacity) */
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-settle {
+  animation: hero-settle 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-pop {
+  animation: hero-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   * {

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { FaHubspot, FaLinkedinIn, FaWhatsapp, FaWordpress } from 'react-icons/fa';
 import { SectionBadge } from '../UI/SectionBadge';
-import { gsap } from '../../animations/gsapConfig';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const specialtyTiles = [
@@ -62,44 +62,24 @@ export const Contact: React.FC = () => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      if (leftColRef.current) {
-        gsap.fromTo(
-          leftColRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: leftColRef.current,
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      const intro = leftColRef.current?.querySelector<HTMLElement>('[data-reveal="contact-intro"]');
+      revealBlock(intro ?? null, { y: 18, trigger: leftColRef.current });
+      revealStagger('[data-reveal="contact-tile"]', leftColRef.current, {
+        y: 12,
+        stagger: 0.05,
+        delay: 0.06,
+      });
+      revealStagger('[data-reveal="contact-row"]', leftColRef.current, {
+        y: 12,
+        stagger: 0.06,
+        delay: 0.12,
+      });
 
-      if (rightColRef.current) {
-        gsap.fromTo(
-          rightColRef.current,
-          { opacity: 0, y: 28 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: rightColRef.current,
-              start: 'top 86%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      revealBlock(rightColRef.current, {
+        y: 20,
+        scale: 0.985,
+        delay: 0.08,
+      });
     }, containerRef);
 
     return () => ctx.revert();
@@ -132,22 +112,24 @@ export const Contact: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Heading, Specialties & Contact Cards */}
           <div ref={leftColRef} className="lg:col-span-6 flex flex-col">
-            <SectionBadge label="/ 07 — LET'S CONNECT" className="mb-4" />
+            <div data-reveal="contact-intro">
+              <SectionBadge label="/ 07 — LET'S CONNECT" className="mb-4" />
 
-            <h2
-              id="contact-heading"
-              className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
-            >
-              Let&apos;s build something{' '}
-              <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
-                that works.
-              </span>
-            </h2>
+              <h2
+                id="contact-heading"
+                className="text-3xl sm:text-4xl lg:text-[clamp(2.1rem,2.9vw,3.25rem)] font-bold tracking-tight text-slate-900 leading-[1.08] mb-4"
+              >
+                Let&apos;s build something{' '}
+                <span className="italic text-slate-900 px-1 -mx-1 bg-[linear-gradient(to_top,rgba(198,241,53,0.7)_36%,transparent_36%)]">
+                  that works.
+                </span>
+              </h2>
 
-            <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-6">
-              Whether you need custom HTML email development, HubSpot implementation, marketing
-              automation or web development, I&apos;d be happy to discuss how I can help.
-            </p>
+              <p className="text-base sm:text-lg text-slate-600 font-normal leading-relaxed mb-6">
+                Whether you need custom HTML email development, HubSpot implementation, marketing
+                automation or web development, I&apos;d be happy to discuss how I can help.
+              </p>
+            </div>
 
             {/* 4 Specialty Icon Tiles */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
@@ -156,6 +138,7 @@ export const Contact: React.FC = () => {
                 return (
                   <div
                     key={`${item.line1}-${item.line2}`}
+                    data-reveal="contact-tile"
                     className="rounded-2xl bg-[#F7FAF3] border border-transparent px-3 py-4 flex flex-col items-center justify-center text-center gap-2 transition-colors duration-200 hover:border-[#C6F135]/70 hover:bg-[#F1F9E6]"
                   >
                     <Icon
@@ -177,6 +160,7 @@ export const Contact: React.FC = () => {
               {/* Email Card (Highlighted) */}
               <a
                 href="mailto:nus.ahamed@gmail.com?subject=Campaign%20Development%20Inquiry"
+                data-reveal="contact-row"
                 className="group flex items-center justify-between gap-4 rounded-2xl bg-[#EFFBE0] hover:bg-[#E7F9CE] border border-transparent px-5 py-3.5 transition-all duration-200"
               >
                 <div className="flex items-center gap-4 min-w-0">
@@ -202,6 +186,7 @@ export const Contact: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Chat on WhatsApp (+94 75 2659 623)"
+                data-reveal="contact-row"
                 className="group flex items-center justify-between gap-4 rounded-2xl bg-white hover:bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 px-5 py-3.5 transition-all duration-200 shadow-[0_1px_4px_rgba(15,23,42,0.03)]"
               >
                 <div className="flex items-center gap-4 min-w-0">
@@ -226,6 +211,7 @@ export const Contact: React.FC = () => {
                 href="https://www.linkedin.com/in/nusair-ahamed/"
                 target="_blank"
                 rel="noopener noreferrer"
+                data-reveal="contact-row"
                 className="group flex items-center justify-between gap-4 rounded-2xl bg-white hover:bg-slate-50/70 border border-slate-200/80 hover:border-slate-300 px-5 py-3.5 transition-all duration-200 shadow-[0_1px_4px_rgba(15,23,42,0.03)]"
               >
                 <div className="flex items-center gap-4 min-w-0">

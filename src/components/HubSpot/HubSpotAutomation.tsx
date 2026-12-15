@@ -15,7 +15,7 @@ import {
   Users,
 } from 'lucide-react';
 import { SectionBadge } from '../UI/SectionBadge';
-import { gsap } from '../../animations/gsapConfig';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const coreFeatures = [
@@ -109,6 +109,8 @@ export const HubSpotAutomation: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const collageRef = useRef<HTMLDivElement>(null);
+  const bottomCapRef = useRef<HTMLDivElement>(null);
   const workflowRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
@@ -119,44 +121,24 @@ export const HubSpotAutomation: React.FC = () => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      revealBlock(headerRef.current, { y: 18 });
+      revealStagger('[data-reveal="hs-feature"]', contentRef.current, {
+        y: 14,
+        stagger: 0.055,
+      });
 
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      const dashboard = sectionRef.current?.querySelector<HTMLElement>('[data-reveal="hs-dashboard"]');
+      revealBlock(dashboard ?? null, { y: 20, scale: 0.985, delay: 0.06 });
+
+      revealStagger('[data-reveal="hs-card"]', collageRef.current, {
+        y: 16,
+        stagger: 0.08,
+        delay: 0.06,
+      });
+      revealStagger('[data-reveal="hs-cap"]', bottomCapRef.current, {
+        y: 12,
+        stagger: 0.035,
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -234,7 +216,7 @@ export const HubSpotAutomation: React.FC = () => {
               {coreFeatures.map((feature) => {
                 const Icon = feature.icon;
                 return (
-                  <div key={feature.title} className="flex items-start gap-3.5 group">
+                  <div key={feature.title} data-reveal="hs-feature" className="flex items-start gap-3.5 group">
                     <div className="w-10 h-10 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0 transition-transform duration-200 group-hover:scale-105">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
@@ -297,7 +279,10 @@ export const HubSpotAutomation: React.FC = () => {
               </svg>
 
               {/* HubSpot Marketing Channel Performance Dashboard */}
-              <div className="relative z-10 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.14)] overflow-hidden">
+              <div
+              data-reveal="hs-dashboard"
+              className="relative z-10 rounded-2xl sm:rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-12px_rgba(15,23,42,0.14)] overflow-hidden"
+            >
                 <img
                   src="/assets/hubspot/dashboard-mockup.jpg"
                   alt="HubSpot Marketing Channel Performance dashboard showing visitor session breakdown, contact attribution, form submissions, and email metrics"
@@ -311,9 +296,15 @@ export const HubSpotAutomation: React.FC = () => {
             </div>
 
             {/* Overlapping 3-Card Engineering Collage: HubL Code | Landing Page Form | Workflow */}
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-3 mt-4 lg:-mt-32 xl:-mt-40 px-0 sm:px-2 lg:px-3 relative z-20 items-stretch">
+            <div
+              ref={collageRef}
+              className="grid grid-cols-1 md:grid-cols-12 gap-3 mt-4 lg:-mt-32 xl:-mt-40 px-0 sm:px-2 lg:px-3 relative z-20 items-stretch"
+            >
               {/* 1. Email Template (HubL) Card */}
-              <div className="md:col-span-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] p-2 flex flex-col">
+              <div
+                data-reveal="hs-card"
+                className="md:col-span-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] p-2 flex flex-col"
+              >
                 <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-slate-100 px-1">
                   <div className="flex items-center gap-1.5 min-w-0">
                     <span className="w-4 h-4 rounded-full bg-[#C6F135] flex items-center justify-center shrink-0">
@@ -366,7 +357,10 @@ export const HubSpotAutomation: React.FC = () => {
               </div>
 
               {/* 2. Landing Page Form Card (Client-Agnostic HubSpot Form) */}
-              <div className="md:col-span-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] p-2 flex flex-col">
+              <div
+                data-reveal="hs-card"
+                className="md:col-span-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] p-2 flex flex-col"
+              >
                 <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-slate-100 px-1">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#C6F135]" />
@@ -431,6 +425,7 @@ export const HubSpotAutomation: React.FC = () => {
               {/* 3. Interactive Workflow Card (with connector arrows & split branch lines) */}
               <div
                 ref={workflowRef}
+                data-reveal="hs-card"
                 className="md:col-span-4 rounded-2xl bg-white border border-slate-200/90 shadow-[0_14px_34px_-10px_rgba(15,23,42,0.14)] p-2.5 flex flex-col justify-between"
               >
                 <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-slate-100">
@@ -580,12 +575,13 @@ export const HubSpotAutomation: React.FC = () => {
               </h3>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5 flex-1">
+            <div ref={bottomCapRef} className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-8 gap-2.5 flex-1">
               {bottomCapabilities.map((item) => {
                 const CapIcon = item.icon;
                 return (
                   <div
                     key={item.label}
+                    data-reveal="hs-cap"
                     className="relative rounded-2xl bg-white border border-slate-200/80 px-3 py-3.5 flex flex-col items-center justify-center text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C6F135]"
                   >
                     <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#C6F135]/35 flex items-center justify-center">

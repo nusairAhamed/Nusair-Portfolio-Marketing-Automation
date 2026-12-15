@@ -13,7 +13,7 @@ import {
 import { emailProjects } from '../../data/emailProjects';
 import { SectionBadge } from '../UI/SectionBadge';
 import { TactileButton } from '../UI/TactileButton';
-import { gsap } from '../../animations/gsapConfig';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const ROTATION_INTERVAL = 6000;
@@ -66,6 +66,7 @@ export const EmailShowcase: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const sliderCardRef = useRef<HTMLDivElement>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
   const activeProject = emailProjects[activeIndex];
@@ -101,44 +102,18 @@ export const EmailShowcase: React.FC = () => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
-
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      revealBlock(headerRef.current, { y: 18 });
+      revealStagger(
+        contentRef.current?.querySelectorAll('[data-reveal="email-cap"]'),
+        contentRef.current,
+        { y: 14, stagger: 0.055, delay: 0.05 }
+      );
+      revealBlock(sliderCardRef.current, {
+        y: 20,
+        scale: 0.985,
+        delay: 0.1,
+        trigger: contentRef.current,
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -210,7 +185,11 @@ export const EmailShowcase: React.FC = () => {
               {showcaseCapabilities.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="flex items-start gap-3.5 group">
+                  <div
+                    key={item.title}
+                    data-reveal="email-cap"
+                    className="flex items-start gap-3.5 group"
+                  >
                     <div className="w-10 h-10 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0 transition-transform duration-200 group-hover:scale-105">
                       <Icon className="w-5 h-5" aria-hidden="true" />
                     </div>
@@ -241,7 +220,7 @@ export const EmailShowcase: React.FC = () => {
           </div>
 
           {/* Right Column: Smooth Interactive GIF Slider */}
-          <div className="lg:col-span-7">
+          <div ref={sliderCardRef} className="lg:col-span-7">
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}

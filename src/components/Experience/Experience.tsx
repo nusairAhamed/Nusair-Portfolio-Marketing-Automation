@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { careerExperiences } from '../../data/experience';
 import { SectionBadge } from '../UI/SectionBadge';
-import { gsap } from '../../animations/gsapConfig';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 export const Experience: React.FC = () => {
@@ -15,45 +15,8 @@ export const Experience: React.FC = () => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      // Header animation
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 35 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      }
-
-      // Role items stagger reveal
-      const items = gsap.utils.toArray<HTMLElement>('.experience-item');
-      if (items.length > 0) {
-        gsap.fromTo(
-          items,
-          { opacity: 0, y: 25 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.6,
-            stagger: 0.1,
-            ease: 'power2.out',
-            scrollTrigger: {
-              trigger: listRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
-            },
-          }
-        );
-      }
+      revealBlock(headerRef.current, { y: 18 });
+      revealStagger('.experience-item', listRef.current, { y: 14, stagger: 0.07 });
     }, containerRef);
 
     return () => ctx.revert();

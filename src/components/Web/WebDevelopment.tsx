@@ -18,7 +18,7 @@ import {
   SiWordpress,
 } from 'react-icons/si';
 import { SectionBadge } from '../UI/SectionBadge';
-import { gsap } from '../../animations/gsapConfig';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const stackIcons = [
@@ -113,48 +113,31 @@ export const WebDevelopment: React.FC = () => {
 
   const prefersReducedMotion = usePrefersReducedMotion();
 
+  const bottomCapRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     if (prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
-      if (headerRef.current) {
-        gsap.fromTo(
-          headerRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.7,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: headerRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      const intro = headerRef.current?.querySelector<HTMLElement>('[data-reveal="web-intro"]');
+      const visual = headerRef.current?.querySelector<HTMLElement>('[data-reveal="web-visual"]');
 
-      if (contentRef.current) {
-        gsap.fromTo(
-          contentRef.current,
-          { opacity: 0, y: 24 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.75,
-            delay: 0.1,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: contentRef.current,
-              start: 'top 88%',
-              toggleActions: 'play none none reverse',
-            },
-            clearProps: 'transform',
-          }
-        );
-      }
+      revealBlock(intro ?? null, { y: 18, trigger: headerRef.current });
+      revealBlock(visual ?? null, {
+        y: 18,
+        scale: 0.985,
+        delay: 0.08,
+        trigger: headerRef.current,
+      });
+
+      revealStagger('[data-reveal="web-card"]', contentRef.current, {
+        y: 16,
+        stagger: 0.1,
+      });
+      revealStagger('[data-reveal="web-cap"]', bottomCapRef.current, {
+        y: 12,
+        stagger: 0.035,
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -174,7 +157,7 @@ export const WebDevelopment: React.FC = () => {
           className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center mb-12 sm:mb-14 lg:mb-16"
         >
           {/* Left Column: Heading, Copy & Stack Pills */}
-          <div className="lg:col-span-6">
+          <div data-reveal="web-intro" className="lg:col-span-6">
             <SectionBadge label="/ 05 — WEB DEVELOPMENT & WORDPRESS" className="mb-4" />
             <h2
               id="web-dev-heading"
@@ -199,7 +182,7 @@ export const WebDevelopment: React.FC = () => {
           </div>
 
           {/* Right Column: Multi-Device Mockup + SVG Lime Blobs + Floating Tech Icons */}
-          <div className="lg:col-span-6 relative py-6 sm:py-8">
+          <div data-reveal="web-visual" className="lg:col-span-6 relative py-6 sm:py-8">
             {/* Organic Brand Lime SVG Backdrop Shapes */}
             <svg
               aria-hidden="true"
@@ -278,7 +261,10 @@ export const WebDevelopment: React.FC = () => {
         <div ref={contentRef}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-10 sm:mb-12">
             {/* Card 1: Figma to HTML & Responsive Landing Pages */}
-            <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+            <div
+              data-reveal="web-card"
+              className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]"
+            >
               <div className="flex-1 min-w-0 w-full space-y-4">
                 {landingCardsItems.map((item) => {
                   const ItemIcon = item.icon;
@@ -314,7 +300,10 @@ export const WebDevelopment: React.FC = () => {
             </div>
 
             {/* Card 2: Custom WordPress Development & Website Maintenance */}
-            <div className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]">
+            <div
+              data-reveal="web-card"
+              className="rounded-3xl bg-[#FBFBFB] border border-slate-200/80 p-6 flex flex-col sm:flex-row items-center gap-5 shadow-[0_8px_30px_rgba(15,23,42,0.04)]"
+            >
               <div className="flex-1 min-w-0 w-full space-y-4">
                 {wordpressCardsItems.map((item) => {
                   const ItemIcon = item.icon;
@@ -363,12 +352,13 @@ export const WebDevelopment: React.FC = () => {
                 </h3>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5 flex-1">
+              <div ref={bottomCapRef} className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-7 gap-2.5 flex-1">
                 {webCapabilities.map((item) => {
                   const CapIcon = item.icon;
                   return (
                     <div
                       key={item.label}
+                      data-reveal="web-cap"
                       className="relative rounded-2xl bg-white border border-slate-200/80 px-3 py-3.5 flex flex-col items-center justify-center text-center shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C6F135]"
                     >
                       <span className="absolute top-2 right-2 w-4 h-4 rounded-full bg-[#C6F135]/35 flex items-center justify-center">

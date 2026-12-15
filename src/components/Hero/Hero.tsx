@@ -27,7 +27,7 @@ export const Hero: React.FC = () => {
             {/* Left Column: Editorial Content */}
             <div className="lg:col-span-7 flex flex-col items-start text-left">
               {/* Identity Pill + Role Eyebrow */}
-              <div className="mb-4 sm:mb-5">
+              <div className="mb-4 sm:mb-5 animate-hero-settle" style={{ animationDelay: '40ms' }}>
                 <div className="inline-flex items-center gap-2.5 mb-1.5">
                   <span className="w-4 h-1.5 rounded-full bg-[#C6F135] shrink-0 shadow-[0_0_8px_rgba(198,241,53,0.85)]" />
                   <span className="text-sm sm:text-base font-bold text-slate-900 tracking-tight">
@@ -54,7 +54,10 @@ export const Hero: React.FC = () => {
               </h1>
 
               {/* Intro Copy */}
-              <div className="space-y-3 text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-[600px] mb-6 sm:mb-7">
+              <div
+                className="space-y-3 text-sm sm:text-base text-slate-600 font-normal leading-relaxed max-w-[600px] mb-6 sm:mb-7 animate-hero-settle"
+                style={{ animationDelay: '100ms' }}
+              >
                 <p>
                   I specialise in developing responsive, production-ready HTML email campaigns and
                   building scalable HubSpot solutions for marketing teams and global brands.
@@ -67,14 +70,19 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* Experience & Capability Highlights (with subtle vertical divider) */}
-              <div className="flex flex-wrap items-center gap-5 sm:gap-0 sm:divide-x sm:divide-slate-200/90 mb-7 sm:mb-8">
+              <div
+                className="flex flex-wrap items-center gap-5 sm:gap-0 sm:divide-x sm:divide-slate-200/90 mb-7 sm:mb-8 animate-hero-settle"
+                style={{ animationDelay: '160ms' }}
+              >
                 <div className="flex items-center gap-3.5 sm:pr-7">
                   <div className="w-10 h-10 rounded-xl bg-[#C6F135]/25 border border-[#C6F135]/60 flex items-center justify-center text-[#0F172A] shrink-0">
                     <Code2 className="w-5 h-5" aria-hidden="true" />
                   </div>
                   <div className="leading-snug space-y-0.5">
                     <div className="text-sm sm:text-base font-bold text-slate-900">10+ Years</div>
-                    <div className="text-xs sm:text-sm text-slate-600">in software development</div>
+                    <div className="text-xs sm:text-sm font-semibold text-slate-800">
+                      Experience
+                    </div>
                   </div>
                 </div>
 
@@ -94,7 +102,10 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 sm:gap-4">
+              <div
+                className="flex flex-wrap items-center gap-3.5 sm:gap-4 animate-hero-settle"
+                style={{ animationDelay: '220ms' }}
+              >
                 <TactileButton
                   variant="lime"
                   size="lg"
@@ -162,8 +173,8 @@ export const Hero: React.FC = () => {
 
                 {/* Floating Badge 1: Email Development (Top-Left) */}
                 <div
-                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -left-8 lg:-left-10 top-6 z-20 animate-float-bob"
-                  style={{ animationDuration: '5.5s' }}
+                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -left-8 lg:-left-10 top-6 z-20 animate-hero-pop"
+                  style={{ animationDelay: '180ms' }}
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#EFFBE0] flex items-center justify-center text-[#0F172A] shrink-0">
                     <Mail className="w-4 h-4" strokeWidth={2.2} aria-hidden="true" />
@@ -176,8 +187,8 @@ export const Hero: React.FC = () => {
 
                 {/* Floating Badge 2: HubSpot Automation (Middle-Right) */}
                 <div
-                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -right-7 lg:-right-9 top-1/2 -translate-y-1/2 z-20 animate-float-bob"
-                  style={{ animationDuration: '6.2s', animationDelay: '0.8s' }}
+                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -right-7 lg:-right-9 top-1/2 -translate-y-1/2 z-20 animate-hero-pop"
+                  style={{ animationDelay: '280ms' }}
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#FFF2EE] flex items-center justify-center text-[#FF7A59] shrink-0">
                     <FaHubspot className="w-4 h-4" aria-hidden="true" />
@@ -190,8 +201,8 @@ export const Hero: React.FC = () => {
 
                 {/* Floating Badge 3: WordPress & CMS (Bottom-Left) */}
                 <div
-                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -left-7 lg:-left-9 bottom-7 z-20 animate-float-bob"
-                  style={{ animationDuration: '5.8s', animationDelay: '1.4s' }}
+                  className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_34px_rgba(15,23,42,0.1)] absolute -left-7 lg:-left-9 bottom-7 z-20 animate-hero-pop"
+                  style={{ animationDelay: '360ms' }}
                 >
                   <div className="w-8 h-8 rounded-lg bg-[#EFF6FA] flex items-center justify-center text-[#1B72A5] shrink-0">
                     <FaWordpress className="w-4 h-4" aria-hidden="true" />
@@ -207,7 +218,10 @@ export const Hero: React.FC = () => {
         </div>
 
         {/* Bottom Compact Platforms Lockup + Marquee */}
-        <div className="w-full mt-8 sm:mt-10 lg:mt-12 bg-white">
+        <div
+          className="w-full mt-8 sm:mt-10 lg:mt-12 bg-white animate-hero-settle"
+          style={{ animationDelay: '280ms' }}
+        >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-8">
             {/* Left Intro Copy */}
             <div className="lg:w-[320px] xl:w-[360px] shrink-0 lg:border-r lg:border-slate-200/80 lg:pr-8 lg:py-1.5">

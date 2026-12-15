@@ -1,9 +1,10 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Check, Mail } from 'lucide-react';
 import { clientProjects, allEmailBuilds, EmailBuild } from '../../data/projects';
 import { BuildsGallery } from './BuildsGallery';
 import { SectionBadge } from '../UI/SectionBadge';
+import { gsap, revealBlock, revealStagger } from '../../animations/gsapConfig';
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 const ProjectLightbox = lazy(() =>
@@ -157,6 +158,27 @@ export const SelectedWorkHorizontal: React.FC = () => {
   const [[activeCardIndex, direction], setCardState] = useState<[number, number]>([0, 1]);
   const prefersReducedMotion = usePrefersReducedMotion();
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      revealBlock(headerRef.current, { y: 18 });
+      revealStagger(
+        tabsRef.current?.querySelectorAll('[role="tab"]'),
+        tabsRef.current,
+        { y: 16, stagger: 0.06 }
+      );
+      revealBlock(stageRef.current, { y: 20, scale: 0.988, delay: 0.1 });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
   const activeProject = clientProjects[activeCardIndex];
 
   const handleSelectClient = (idx: number) => {
@@ -180,12 +202,16 @@ export const SelectedWorkHorizontal: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="selected-work"
       aria-labelledby="selected-work-heading"
       className="py-[100px] bg-white relative overflow-x-clip"
     >
       {/* Section Heading */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-14 lg:mb-16">
+      <div
+        ref={headerRef}
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-14 lg:mb-16"
+      >
         <SectionBadge label="/ 03 — SELECTED WORK" className="mb-4" />
         <h2
           id="selected-work-heading"
@@ -199,7 +225,7 @@ export const SelectedWorkHorizontal: React.FC = () => {
       </div>
 
       {/* Client Quick-Navigation Buttons (Logo + Name + Build Count) */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
+      <div ref={tabsRef} className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-5 sm:mb-6">
         <div
           role="tablist"
           aria-label="Navigate client projects"
@@ -259,7 +285,10 @@ export const SelectedWorkHorizontal: React.FC = () => {
       </div>
 
       {/* Horizontal Slide Stage (fits active card height with zero extra whitespace) */}
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-x-clip py-2">
+      <div
+        ref={stageRef}
+        className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative overflow-x-clip py-2"
+      >
         <AnimatePresence mode="popLayout" custom={direction} initial={false}>
           <motion.div
             key={activeProject.id}
